@@ -705,9 +705,10 @@
     .ph-today .r { color: var(--rep); }
 
     /* Times, Places and Manner module: every state on the site's tile grid, shaded
-       on timesplacesandmanner.org's own 12-step scale by how many of the 11 options
-       it offered on the chosen date (lighter = more), beside how many jurisdictions
-       offered each option. The accent is a teal no other project here uses. */
+       in timesplacesandmanner.org's own five bands by how many of its options it
+       offered on the chosen date (lighter = more), beside how many jurisdictions
+       offered each option, in the site's four groups. The accent is a teal no other
+       project here uses. */
     .tpm-live {
       --tpm-accent: #0F6F7C;
       --tpm-bar: #3471bd;
@@ -749,7 +750,8 @@
     .tpmmap .hatch { pointer-events: none; }
     .tpmmap .tile.on .base { stroke: #1C1A15; stroke-width: 1.6; }
     .tpm-live .map-legend .scale {
-      background: linear-gradient(90deg, #0b1422, #184885, #4a88d4, #a5ccfb, #f4f8fc);
+      /* The five bands, as hard steps. */
+      background: linear-gradient(90deg, #041429 0 20%, #113f75 20% 40%, #3472be 40% 60%, #76a9ea 60% 80%, #c4ddfe 80% 100%);
       box-shadow: inset 0 0 0 1px rgba(28, 26, 21, 0.12);
     }
     .tpm-scrub { width: 100%; max-width: 300px; margin-top: 2px; }
@@ -846,7 +848,7 @@
       color: var(--faint);
     }
     /* One column grid for every row (subgrid), so each bar starts just past the
-       longest label rather than at the far edge; each of the three groups gets
+       longest label rather than at the far edge; each of the four groups gets
        its own heading, as on timesplacesandmanner.org. */
     .tpm-opts {
       display: grid;
@@ -856,7 +858,7 @@
     }
     .tpm-grp {
       grid-column: 1 / -1;
-      margin: 9px 0 2px;
+      margin: 7px 0 1px;
       font-family: var(--mono);
       font-size: 0.58rem;
       letter-spacing: 0.1em;
@@ -868,7 +870,7 @@
       display: grid;
       grid-template-columns: subgrid;
       grid-column: 1 / -1;
-      row-gap: 3px;
+      row-gap: 1px;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -878,7 +880,7 @@
       grid-template-columns: subgrid;
       grid-column: 1 / -1;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       line-height: 1.3;
       transition: opacity 160ms var(--ease);
     }
@@ -1439,7 +1441,8 @@
       .gb-live { padding: 22px 24px 24px; }
       .ph-live { padding: 22px 24px 24px; }
       .tpm-live { padding: 22px 24px 24px; }
-      .tpmmap, .tpm-scrub { max-width: 320px; }
+      /* Wider than the House map: this one sits beside 16 options in four groups. */
+      .tpmmap, .tpm-scrub { max-width: 380px; }
       .usmap { max-width: 320px; }
       .bar-val { font-size: 1.12rem; }
     }
@@ -1504,25 +1507,25 @@
       <section class="tpm-live mod reveal reveal-3" data-mod="tpm" aria-labelledby="tpm-live-title">
         <div class="movi-live-head mod-head">
           <span class="movi-live-title" id="tpm-live-title">Voting options in every state since 2016</span>
-          <span class="movi-live-meta"><span data-tpm-asof>as of Nov 26, 2026</span> &middot; <a href="https://timesplacesandmanner.org" target="_blank" rel="noopener noreferrer">full map &rarr;</a></span>
+          <span class="movi-live-meta"><span data-tpm-asof>as of Nov 28, 2026</span> &middot; <a href="https://timesplacesandmanner.org" target="_blank" rel="noopener noreferrer">full map &rarr;</a></span>
           <button class="mod-toggle" type="button" data-mod-toggle="tpm" aria-expanded="true" aria-controls="tpm-body" aria-labelledby="tpm-live-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
         <div class="tpm-body mod-body" id="tpm-body">
           <div class="tpm-map-wrap">
-            <svg class="tpmmap" viewBox="0 0 275 200" role="img" aria-label="Map of the 50 states and D.C., each shaded by how many of 11 voting options it offered on Nov 26, 2026, lighter for more."></svg>
+            <svg class="tpmmap" viewBox="0 0 275 200" role="img" aria-label="Map of the 50 states and D.C., each shaded by how many of 16 voting options it offered on Nov 28, 2026, lighter for more."></svg>
             <div class="map-legend" aria-hidden="true"><span>Fewer options</span><span class="scale"></span><span>More</span></div>
             <div class="tpm-scrub">
-              <div class="tpm-date"><span data-tpm-date>Nov 26, 2026</span><button type="button" class="tpm-play" data-tpm-play>&#9654; Play</button></div>
+              <div class="tpm-date"><span data-tpm-date>Nov 28, 2026</span><button type="button" class="tpm-play" data-tpm-play>&#9654; Play</button></div>
               <input class="tpm-range" type="range" min="0" max="0" step="1" value="0" data-tpm-range aria-label="Date" />
               <div class="tpm-ticks" data-tpm-ticks></div>
             </div>
           </div>
           <div class="tpm-side">
             <div class="bar-cap" data-tpm-cap>All 50 states and D.C. &middot; today</div>
-            <div class="tpm-head" data-tpm-head>The typical state offered <b>6 of 11</b> options</div>
+            <div class="tpm-head" data-tpm-head>The typical state offered <b>9 of 16</b> options</div>
             <div class="tpm-colcap" aria-hidden="true">Jurisdictions offering it, of 51</div>
-            <div class="tpm-opts" data-tpm-opts><div class="tpm-grp" id="tpm-grp-mail">Voting by mail</div><ul aria-labelledby="tpm-grp-mail"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Vote by mail without an excuse</span><span class="tr"><i style="width:74.5%"></i></span><span class="ct">38</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Ballots mailed to every voter</span><span class="tr"><i style="width:17.6%"></i></span><span class="ct">9</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Late-arriving ballots count</span><span class="tr"><i style="width:31.4%"></i></span><span class="ct">16</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Drop boxes or drop-off sites</span><span class="tr"><i style="width:62.7%"></i></span><span class="ct">32</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Someone else can return your ballot</span><span class="tr"><i style="width:52.9%"></i></span><span class="ct">27</span></li></ul><div class="tpm-grp" id="tpm-grp-polls">Voting in person</div><ul aria-labelledby="tpm-grp-polls"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Vote without photo ID</span><span class="tr"><i style="width:80.4%"></i></span><span class="ct">41</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Student IDs accepted</span><span class="tr"><i style="width:49.0%"></i></span><span class="ct">25</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Early in-person voting</span><span class="tr"><i style="width:94.1%"></i></span><span class="ct">48</span></li></ul><div class="tpm-grp" id="tpm-grp-registration">Registering</div><ul aria-labelledby="tpm-grp-registration"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Same-day registration</span><span class="tr"><i style="width:45.1%"></i></span><span class="ct">23</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Automatic registration</span><span class="tr"><i style="width:47.1%"></i></span><span class="ct">24</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Online registration</span><span class="tr"><i style="width:86.3%"></i></span><span class="ct">44</span></li></ul></div>
-            <div class="tpm-foot" data-tpm-foot>4 offered all 11 &middot; 3 offered just 1<span class="tpm-key"><i class="hs"></i>hatched: a temporary rule</span></div>
+            <div class="tpm-opts" data-tpm-opts><div class="tpm-grp" id="tpm-grp-registration">Registering</div><ul aria-labelledby="tpm-grp-registration"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Same-day registration</span><span class="tr"><i style="width:45.1%"></i></span><span class="ct">23</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Automatic registration</span><span class="tr"><i style="width:47.1%"></i></span><span class="ct">24</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Online registration</span><span class="tr"><i style="width:86.3%"></i></span><span class="ct">44</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Vote after prison</span><span class="tr"><i style="width:54.9%"></i></span><span class="ct">28</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Register without a citizenship document</span><span class="tr"><i style="width:96.1%"></i></span><span class="ct">49</span></li></ul><div class="tpm-grp" id="tpm-grp-mail_request">Getting a mail ballot</div><ul aria-labelledby="tpm-grp-mail_request"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Vote by mail without an excuse</span><span class="tr"><i style="width:74.5%"></i></span><span class="ct">38</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Ballots mailed to every voter</span><span class="tr"><i style="width:17.6%"></i></span><span class="ct">9</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">A mail ballot every election</span><span class="tr"><i style="width:37.3%"></i></span><span class="ct">19</span></li></ul><div class="tpm-grp" id="tpm-grp-mail_return">Returning a mail ballot</div><ul aria-labelledby="tpm-grp-mail_return"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Late-arriving ballots count</span><span class="tr"><i style="width:31.4%"></i></span><span class="ct">16</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Drop boxes or drop-off sites</span><span class="tr"><i style="width:62.7%"></i></span><span class="ct">32</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Someone else can return your ballot</span><span class="tr"><i style="width:52.9%"></i></span><span class="ct">27</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Fix a problem with your mail ballot</span><span class="tr"><i style="width:70.6%"></i></span><span class="ct">36</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">No witness or notary for mail ballots</span><span class="tr"><i style="width:78.4%"></i></span><span class="ct">40</span></li></ul><div class="tpm-grp" id="tpm-grp-polls">Voting in person</div><ul aria-labelledby="tpm-grp-polls"><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Vote without photo ID</span><span class="tr"><i style="width:80.4%"></i></span><span class="ct">41</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Student IDs accepted</span><span class="tr"><i style="width:49.0%"></i></span><span class="ct">25</span></li><li class="tpm-opt"><span class="mk" aria-hidden="true"></span><span class="lb">Early in-person voting</span><span class="tr"><i style="width:94.1%"></i></span><span class="ct">48</span></li></ul></div>
+            <div class="tpm-foot" data-tpm-foot>4 offered all 16 &middot; 1 offered just 2<span class="tpm-key"><i class="hs"></i>hatched: a temporary rule</span></div>
           </div>
         </div>
       </section>
@@ -1873,9 +1876,10 @@
   </script>
 
   <script>
-    // Times, Places and Manner: every state shaded by how many of the 11 voting
-    // options it offered on a date, on timesplacesandmanner.org's own scale (lighter
-    // = more), beside how many jurisdictions offered each option. Drag the date or
+    // Times, Places and Manner: every state shaded by how many of the site's voting
+    // options it offered on a date, in timesplacesandmanner.org's own five bands
+    // (lighter = more), beside how many jurisdictions offered each option, in the
+    // site's four groups. Drag the date or
     // play it from 2016; hover a state (first tap on a phone) for its options; a click
     // (second tap) opens its page. Renders a baked copy at once, then reads the site's
     // /api/v1/options.json, which is CORS-open and rebuilt on every deploy.
@@ -1894,13 +1898,14 @@
         HI:[7,0], TX:[7,3], FL:[7,8]
       };
       var PITCH = 25, SIZE = 22, RAD = 3;
-      // The site's 12-step scale (light theme), from none of the options to all 11.
-      var RAMP = ['#0b1422', '#0e2444', '#123565', '#184885', '#245ca3', '#3471bd', '#4a88d4', '#649fe5', '#83b5f2', '#a5ccfb', '#cbe3fe', '#f4f8fc'];
+      // The site's five-step scale (light theme) and its bands of counts: the possible
+      // counts 0..n split evenly in five, as on timesplacesandmanner.org (decision 77).
+      var SEQ = ['#041429', '#113f75', '#3472be', '#76a9ea', '#c4ddfe'];
       var NAMES = { AK:'Alaska', AL:'Alabama', AR:'Arkansas', AZ:'Arizona', CA:'California', CO:'Colorado', CT:'Connecticut', DC:'D.C.', DE:'Delaware', FL:'Florida', GA:'Georgia', HI:'Hawaii', IA:'Iowa', ID:'Idaho', IL:'Illinois', IN:'Indiana', KS:'Kansas', KY:'Kentucky', LA:'Louisiana', MA:'Massachusetts', MD:'Maryland', ME:'Maine', MI:'Michigan', MN:'Minnesota', MO:'Missouri', MS:'Mississippi', MT:'Montana', NC:'North Carolina', ND:'North Dakota', NE:'Nebraska', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NV:'Nevada', NY:'New York', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VA:'Virginia', VT:'Vermont', WA:'Washington', WI:'Wisconsin', WV:'West Virginia', WY:'Wyoming' };
       // Baked from timesplacesandmanner.org/api/v1/options.json, as of SNAP.as_of.
       // options: [label, group]. Each state's rows: [from, offered, temporary], bit i
       // of each mask being options[i]; a row holds until the next one's date.
-      var SNAP = {"as_of":"2026-11-26","start":"2016-01-01","options":[["Vote by mail without an excuse","mail"],["Ballots mailed to every voter","mail"],["Late-arriving ballots count","mail"],["Drop boxes or drop-off sites","mail"],["Someone else can return your ballot","mail"],["Vote without photo ID","polls"],["Student IDs accepted","polls"],["Early in-person voting","polls"],["Same-day registration","registration"],["Automatic registration","registration"],["Online registration","registration"]],"states":{"AL":[["2016-01-01",0,0],["2016-01-22",1024,0],["2020-07-17",1024,1],["2020-11-04",1024,0]],"AK":[["2016-01-01",1269,0],["2017-03-01",1781,0]],"AZ":[["2016-01-01",1209,0],["2016-08-06",1193,0],["2016-11-04",1209,16],["2016-11-05",1193,0]],"AR":[["2016-01-01",240,0],["2017-08-01",176,0],["2018-04-26",240,96],["2018-05-02",176,0],["2020-08-07",176,1],["2020-11-04",176,0],["2021-07-28",144,0],["2022-03-18",176,32],["2022-04-01",144,0]],"CA":[["2016-01-01",1261,0],["2017-01-01",1533,0],["2018-04-23",2045,0],["2020-05-08",2047,2],["2020-06-18",2047,6],["2020-11-04",2045,4],["2020-11-21",2045,0],["2022-01-01",2047,0]],"CO":[["2016-01-01",1467,0],["2017-02-01",1979,0]],"CT":[["2016-01-01",1376,0],["2016-08-08",1888,0],["2020-07-31",1896,9],["2020-09-08",1896,11],["2020-11-04",1888,0],["2021-04-06",1888,1],["2021-06-23",1896,1],["2021-11-03",1896,0],["2024-01-01",2024,0],["2026-05-15",2025,0]],"DE":[["2016-01-01",1136,0],["2020-07-01",1137,11],["2020-11-04",1137,9],["2021-01-12",1136,0],["2022-01-01",1264,0],["2022-07-22",1521,0],["2022-09-15",1520,1],["2022-10-07",1264,0],["2023-06-21",1776,0],["2024-02-23",1648,128],["2024-06-28",1776,0]],"DC":[["2016-01-01",1521,0],["2018-06-26",2033,0],["2019-08-06",2033,128],["2019-12-24",2037,0],["2020-05-27",2037,4],["2020-08-13",2039,6],["2020-11-04",2037,4],["2021-01-01",2037,0],["2023-04-06",2047,0]],"FL":[["2016-01-01",241,0],["2017-10-01",1265,0],["2019-07-01",1273,0]],"GA":[["2016-01-01",1153,0],["2016-09-01",1665,0],["2020-04-15",1673,8],["2020-08-31",1677,12],["2020-10-02",1673,8],["2021-03-25",1673,0]],"HI":[["2016-01-01",1265,0],["2018-01-01",1521,0],["2019-07-01",1523,0],["2020-01-01",1531,0]],"ID":[["2016-01-01",433,0],["2017-12-05",1457,0],["2024-04-08",1441,0]],"IL":[["2016-01-01",1525,0],["2019-07-01",2037,0],["2020-06-16",2045,8],["2021-01-01",2037,0],["2021-04-02",2045,0]],"IN":[["2016-01-01",1152,0],["2021-07-01",1160,0],["2026-04-14",1160,64],["2026-04-20",1160,0]],"IA":[["2016-01-01",1525,0],["2018-01-01",1461,0],["2020-07-17",1461,2],["2020-11-04",1461,0],["2021-03-08",1441,0]],"KS":[["2016-01-01",1169,0],["2017-07-01",1173,0],["2026-01-01",1169,0],["2026-07-16",1173,4]],"KY":[["2016-01-01",96,0],["2016-03-01",1120,0],["2020-08-14",1260,141],["2020-11-04",1124,4],["2020-11-07",1120,0],["2021-06-29",1256,0]],"LA":[["2016-01-01",1264,0],["2020-09-21",1264,128],["2020-11-04",1264,0],["2022-06-17",1272,0]],"ME":[["2016-01-01",497,0],["2021-10-18",505,0],["2022-06-21",1017,0],["2024-02-01",2041,0]],"MD":[["2016-01-01",1269,0],["2019-07-01",1781,0],["2019-10-01",2037,0],["2020-07-08",2037,2],["2020-08-20",2045,10],["2020-11-04",2037,0],["2021-06-01",2045,0]],"MA":[["2016-01-01",1248,0],["2020-01-01",1760,0],["2020-07-06",1773,135],["2020-11-04",1772,4],["2020-11-07",1768,0],["2020-12-31",1769,1],["2021-07-01",1768,0],["2021-07-29",1769,1],["2021-12-16",1768,0],["2022-06-22",1773,0]],"MI":[["2016-01-01",96,0],["2018-12-22",481,0],["2019-09-09",993,0],["2019-12-02",2017,0],["2020-05-19",2017,2],["2020-09-18",2037,22],["2020-10-06",2045,22],["2020-10-16",2025,2],["2020-11-04",2025,0]],"MN":[["2016-01-01",1521,0],["2020-08-03",1525,4],["2020-10-29",1521,0],["2021-07-01",1529,0],["2024-04-29",2041,0]],"MS":[["2016-01-01",0,0],["2020-07-08",4,0]],"MO":[["2016-01-01",1056,0],["2018-10-09",1056,32],["2020-01-14",1056,0],["2020-06-04",1057,1],["2021-01-01",1056,0],["2022-08-28",1184,0]],"MT":[["2016-01-01",497,0],["2018-11-06",481,0],["2020-05-20",497,16],["2020-05-22",501,20],["2020-05-27",497,16],["2020-09-25",497,0],["2021-04-19",241,0],["2021-10-01",177,0],["2022-04-06",497,352],["2022-05-17",433,256],["2022-09-30",497,352],["2024-03-27",497,0],["2025-05-05",433,0]],"NE":[["2016-01-01",1265,0],["2022-07-21",1273,0],["2024-04-01",1209,0]],"NV":[["2016-01-01",1249,0],["2020-01-01",2021,0],["2020-08-03",2047,10],["2020-11-04",2045,8],["2022-01-01",2047,0]],"NH":[["2016-01-01",288,0],["2020-04-10",288,1],["2020-11-04",288,0],["2024-11-11",256,0]],"NJ":[["2016-01-01",241,0],["2018-08-10",245,0],["2018-11-01",757,0],["2020-08-14",767,10],["2020-08-28",767,14],["2020-09-04",1791,14],["2020-11-04",1789,12],["2020-11-11",1789,8],["2021-02-01",1789,0]],"NM":[["2016-01-01",1249,0],["2021-08-24",1257,0],["2022-06-07",1513,0],["2025-07-01",2025,0]],"NY":[["2016-01-01",1140,0],["2019-01-24",1268,0],["2020-08-20",1268,1],["2022-01-01",1268,0],["2022-01-21",1268,1],["2022-12-31",1268,0],["2024-01-01",1269,0],["2025-03-20",1277,0]],"NC":[["2016-01-01",173,0],["2016-07-29",237,0],["2018-07-09",237,128],["2018-12-19",173,128],["2019-01-01",173,0],["2019-12-31",237,96],["2020-03-30",1261,96],["2020-10-02",1261,100],["2020-11-13",1261,96],["2023-04-28",1197,0],["2024-01-01",1193,0]],"ND":[["2016-01-01",1973,0],["2016-08-01",1973,32],["2017-08-01",1973,0],["2025-08-01",1969,0]],"OH":[["2016-01-01",165,0],["2016-05-24",165,128],["2016-08-23",165,0],["2017-01-01",1189,0],["2020-08-12",1189,8],["2020-10-08",1197,8],["2020-10-09",1189,8],["2023-04-07",1157,0],["2026-03-20",1153,0]],"OK":[["2016-01-01",161,0],["2023-07-11",1185,0]],"OR":[["2016-01-01",1275,0],["2016-01-04",1787,0],["2022-01-01",1791,0]],"PA":[["2016-01-01",1120,0],["2020-04-28",1249,0],["2020-09-17",1261,4],["2020-11-07",1257,0],["2023-09-19",1769,0]],"RI":[["2016-01-01",112,0],["2016-08-01",1136,0],["2018-03-01",1648,0],["2020-08-14",1656,8],["2020-09-11",1656,10],["2020-11-04",1656,8],["2020-12-12",1648,0],["2021-07-15",1656,0],["2022-06-07",1785,0]],"SC":[["2016-01-01",1072,0],["2020-09-16",1201,129],["2020-11-04",1072,0],["2022-05-13",1192,0]],"SD":[["2016-01-01",177,0],["2023-07-01",161,0]],"TN":[["2016-01-01",128,0],["2017-09-01",1152,0],["2020-06-04",1152,1],["2020-08-05",1152,0]],"TX":[["2016-01-01",132,0],["2016-08-10",164,32],["2017-08-23",228,96],["2017-09-05",164,32],["2018-01-01",164,0],["2020-05-19",164,1],["2020-05-20",164,0],["2020-07-27",172,136],["2020-10-02",164,136],["2020-10-09",172,136],["2020-10-10",164,136],["2020-11-04",164,0]],"UT":[["2016-01-01",1213,0],["2018-05-08",1469,0],["2020-05-12",1471,0],["2020-08-31",1455,0],["2025-05-07",1451,0]],"VT":[["2016-01-01",1265,0],["2017-01-01",1521,0],["2017-01-02",2033,0],["2020-07-20",2035,2],["2020-11-04",2033,0],["2021-06-07",2043,0]],"VA":[["2016-01-01",1040,0],["2020-07-01",1781,0],["2020-09-04",1789,8],["2020-11-04",1781,0],["2021-07-01",1789,0],["2022-10-01",2045,0]],"WA":[["2016-01-01",1279,0],["2019-06-30",1535,0],["2019-07-01",2047,0]],"WV":[["2016-01-01",1268,0],["2018-01-01",1204,0],["2020-03-20",1204,1],["2021-07-01",1716,1],["2022-01-26",1716,0]],"WI":[["2016-01-01",405,0],["2016-07-19",437,32],["2016-07-29",437,160],["2016-08-10",405,128],["2016-09-18",401,128],["2017-01-31",1425,128],["2018-12-16",1425,0],["2020-03-31",1433,0],["2020-06-10",1433,2],["2020-09-29",1437,6],["2020-10-08",1433,2],["2020-11-04",1433,0],["2022-01-19",1409,24],["2022-01-24",1433,24],["2022-02-16",1409,24],["2022-07-08",1409,0],["2024-07-05",1417,0]],"WY":[["2016-01-01",497,0],["2021-07-01",433,0]]},"elections":["2016-11-08","2018-11-06","2020-11-03","2022-11-08","2024-11-05","2026-11-03"]};
+      var SNAP = {"as_of":"2026-11-28","start":"2016-01-01","options":[["Vote by mail without an excuse","mail_request"],["Ballots mailed to every voter","mail_request"],["Late-arriving ballots count","mail_return"],["Drop boxes or drop-off sites","mail_return"],["Someone else can return your ballot","mail_return"],["Vote without photo ID","polls"],["Student IDs accepted","polls"],["Early in-person voting","polls"],["Same-day registration","registration"],["Automatic registration","registration"],["Online registration","registration"],["Vote after prison","registration"],["Register without a citizenship document","registration"],["Fix a problem with your mail ballot","mail_return"],["No witness or notary for mail ballots","mail_return"],["A mail ballot every election","mail_request"]],"states":{"AL":[["2016-01-01",4096,0],["2016-01-22",5120,0],["2020-07-17",5120,1],["2020-11-04",5120,0]],"AK":[["2016-01-01",5365,0],["2017-03-01",5877,0],["2020-10-13",22261,16384],["2020-11-04",5877,0]],"AZ":[["2016-01-01",58553,0],["2016-08-06",58537,0],["2016-11-04",58553,16],["2016-11-05",58537,0],["2018-06-18",62633,0],["2024-08-22",58537,4096]],"AR":[["2016-01-01",20720,0],["2017-08-01",20656,0],["2018-04-26",20720,96],["2018-05-02",20656,0],["2020-08-07",20656,1],["2020-11-04",20656,0],["2021-07-28",20624,0],["2022-03-18",20656,32],["2022-04-01",20624,0],["2025-08-05",4240,0]],"CA":[["2016-01-01",54509,0],["2017-01-01",54781,0],["2018-04-23",55293,0],["2018-09-17",63485,0],["2020-05-08",63487,2],["2020-06-18",63487,6],["2020-11-04",63485,4],["2020-11-21",63485,0],["2020-12-16",65533,0],["2022-01-01",65535,0]],"CO":[["2016-01-01",62907,0],["2017-02-01",63419,0],["2019-07-01",65467,0]],"CT":[["2016-01-01",21856,0],["2016-08-08",22368,0],["2020-07-31",22376,9],["2020-09-08",22376,11],["2020-11-04",22368,0],["2021-04-06",22368,1],["2021-06-23",22376,1],["2021-07-01",24424,1],["2021-11-03",24424,0],["2024-01-01",24552,0],["2026-05-15",32745,0]],"DE":[["2016-01-01",21616,0],["2020-07-01",21617,11],["2020-11-04",21617,9],["2021-01-12",21616,0],["2022-01-01",21744,0],["2022-07-22",22001,0],["2022-09-15",22000,9],["2022-10-07",21744,0],["2023-06-21",22256,0],["2024-02-23",22128,128],["2024-06-28",22256,0],["2026-06-24",30448,0]],"DC":[["2016-01-01",56817,0],["2018-06-26",57329,0],["2019-08-06",57329,128],["2019-12-24",57333,0],["2020-05-27",57333,4],["2020-08-13",57335,6],["2020-11-04",57333,4],["2021-01-01",57333,0],["2023-04-06",65535,0]],"FL":[["2016-01-01",20721,0],["2017-06-02",28913,0],["2017-10-01",29937,0],["2019-07-01",29945,0]],"GA":[["2016-01-01",21633,0],["2016-09-01",22145,0],["2019-04-02",30337,0],["2020-04-15",30345,8],["2020-08-31",30349,12],["2020-10-02",30345,8],["2021-03-25",30345,0]],"HI":[["2016-01-01",56561,0],["2018-01-01",56817,0],["2019-07-01",65019,0]],"ID":[["2016-01-01",20913,0],["2017-12-05",21937,0],["2024-04-08",21921,0]],"IL":[["2016-01-01",32245,0],["2019-07-01",32757,0],["2020-06-16",32765,8],["2020-11-04",32757,0],["2021-04-02",32765,0],["2021-06-17",65533,0]],"IN":[["2016-01-01",23680,0],["2021-07-01",31880,0],["2026-04-14",31880,64],["2026-04-20",31880,0]],"IA":[["2016-01-01",30197,0],["2017-07-01",30133,0],["2020-07-17",30133,2],["2020-11-04",30133,0],["2021-03-08",30113,0]],"KS":[["2016-01-01",25745,0],["2016-06-14",25745,4096],["2017-07-01",25749,4096],["2018-06-18",29845,4096],["2020-04-29",29845,0],["2026-01-01",29841,0],["2026-07-16",29845,4]],"KY":[["2016-01-01",20576,0],["2016-03-01",21600,0],["2020-08-14",21740,141],["2020-11-04",21604,4],["2020-11-07",21600,0],["2021-04-07",29792,0],["2021-06-29",29928,0]],"LA":[["2016-01-01",5360,0],["2020-06-15",13552,0],["2020-09-21",13552,128],["2020-11-04",13552,0],["2022-06-17",13560,0]],"ME":[["2016-01-01",23025,0],["2021-10-18",31225,0],["2022-06-21",31737,0],["2024-02-01",32761,0],["2025-12-31",65529,0]],"MD":[["2016-01-01",21749,0],["2016-03-10",23797,0],["2019-07-01",24309,0],["2019-10-01",24565,0],["2020-07-08",24565,2],["2020-08-20",24573,10],["2020-11-04",24565,0],["2021-06-01",57341,0],["2023-10-01",65533,0]],"MA":[["2016-01-01",31968,0],["2020-01-01",32480,0],["2020-07-06",32493,135],["2020-11-04",32492,4],["2020-11-07",32488,0],["2020-12-31",32489,1],["2021-07-01",32488,0],["2021-07-29",32489,1],["2021-12-16",32488,0],["2022-06-22",32493,0]],"MI":[["2016-01-01",22624,0],["2018-12-22",23009,0],["2019-09-09",23521,0],["2019-12-02",24545,0],["2020-05-19",24545,2],["2020-09-18",24565,22],["2020-10-06",32765,22],["2020-10-16",32745,2],["2020-11-04",32745,0],["2022-12-24",65513,0]],"MN":[["2016-01-01",46577,0],["2020-08-03",62965,16388],["2020-10-29",62961,16384],["2020-11-04",46577,0],["2021-07-01",46585,0],["2023-07-01",48633,0],["2024-04-29",49145,0]],"MS":[["2016-01-01",4096,0],["2020-07-08",4100,0],["2020-11-03",12292,0]],"MO":[["2016-01-01",5152,0],["2018-10-09",5152,32],["2020-01-14",5152,0],["2020-06-04",5153,1],["2021-01-01",5152,0],["2022-08-28",5280,0],["2026-08-28",7328,0]],"MT":[["2016-01-01",63985,0],["2018-11-06",63969,0],["2020-05-20",63985,16],["2020-05-22",63989,20],["2020-05-27",63985,16],["2020-09-25",63985,0],["2021-04-19",63729,0],["2021-10-01",63665,0],["2022-04-06",63985,352],["2022-05-17",63921,256],["2022-09-30",63985,352],["2024-03-27",63985,0],["2025-05-05",63921,0]],"NE":[["2016-01-01",21745,0],["2022-07-21",21753,0],["2024-04-01",21689,0]],"NV":[["2016-01-01",21729,0],["2019-07-01",23777,0],["2020-01-01",32741,0],["2020-08-03",65535,32778],["2020-11-04",32765,8],["2022-01-01",65535,0]],"NH":[["2016-01-01",22816,0],["2020-04-10",22816,1],["2020-11-04",22816,0],["2024-11-11",18688,0],["2026-05-28",22784,4096]],"NJ":[["2016-01-01",53489,0],["2018-08-10",53493,0],["2018-11-01",54005,0],["2020-03-17",56053,0],["2020-08-14",56063,10],["2020-08-28",64255,14],["2020-09-04",65279,14],["2020-11-04",65277,12],["2020-11-11",65277,8],["2021-02-01",65277,0]],"NM":[["2016-01-01",21729,0],["2021-08-24",21737,0],["2022-06-07",21993,0],["2023-06-16",30185,0],["2023-07-01",32233,0],["2024-01-01",65001,0],["2025-07-01",65513,0]],"NY":[["2016-01-01",21620,0],["2019-01-24",21748,0],["2020-08-20",21748,1],["2020-08-21",29940,1],["2021-05-04",31988,1],["2022-01-01",31988,0],["2022-01-21",31988,1],["2022-12-31",31988,0],["2024-01-01",31989,0],["2024-11-22",31997,0]],"NC":[["2016-01-01",4269,0],["2016-07-29",4333,0],["2018-07-09",4333,128],["2018-12-19",4269,128],["2019-01-01",4269,0],["2019-12-31",4333,96],["2020-03-30",5357,96],["2020-07-01",5357,16480],["2020-10-02",5357,16484],["2020-11-13",5357,16480],["2021-01-01",5357,96],["2021-06-11",13549,96],["2021-08-23",15597,2144],["2021-09-03",13549,96],["2023-04-28",13485,0],["2024-01-01",13481,0]],"ND":[["2016-01-01",24501,0],["2016-08-01",24501,32],["2017-08-01",24501,0],["2020-08-28",32693,0],["2025-08-01",32689,0]],"OH":[["2016-01-01",30885,0],["2016-05-24",30885,128],["2016-08-23",30885,0],["2017-01-01",31909,0],["2020-08-12",31909,8],["2020-10-08",31917,8],["2020-10-09",31909,8],["2023-04-07",31877,0],["2026-03-20",31873,0]],"OK":[["2016-01-01",4257,0],["2020-05-04",20641,0],["2020-05-07",20641,16384],["2021-01-01",4257,0],["2023-07-11",5281,0]],"OR":[["2016-01-01",64763,0],["2016-01-04",65275,0],["2022-01-01",65279,0]],"PA":[["2016-01-01",23648,0],["2020-04-28",23777,0],["2020-09-17",23789,4],["2020-11-07",23785,0],["2023-09-19",24297,0]],"RI":[["2016-01-01",6256,0],["2016-08-01",7280,0],["2018-03-01",7792,0],["2020-07-30",24176,16384],["2020-08-14",24184,16392],["2020-09-11",24184,16394],["2020-11-04",7800,8],["2020-12-12",7792,0],["2021-07-15",7800,0],["2022-01-04",15992,0],["2022-06-07",16121,0],["2022-06-08",32505,0]],"SC":[["2016-01-01",5168,0],["2020-09-16",5297,129],["2020-09-18",21681,16513],["2020-09-24",5297,16513],["2020-09-25",21681,16513],["2020-10-05",5297,129],["2020-11-04",5168,0],["2022-05-13",5288,0]],"SD":[["2016-01-01",20657,0],["2023-07-01",20641,0]],"TN":[["2016-01-01",20608,0],["2017-09-01",21632,0],["2020-06-04",21632,1],["2020-08-05",21632,0]],"TX":[["2016-01-01",20612,0],["2016-08-10",20644,32],["2017-08-23",20708,96],["2017-09-05",20644,32],["2018-01-01",20644,0],["2020-05-19",20644,1],["2020-05-20",20644,0],["2020-07-27",20652,136],["2020-10-02",20644,136],["2020-10-09",20652,136],["2020-10-10",20644,136],["2020-11-04",20644,0],["2021-12-02",28836,0]],"UT":[["2016-01-01",31933,0],["2018-05-08",32189,0],["2020-05-12",64959,0],["2020-08-31",64943,0],["2025-05-07",64939,0]],"VT":[["2016-01-01",23793,0],["2017-01-01",24049,0],["2017-01-02",24561,0],["2020-07-20",57331,32770],["2020-11-04",24561,0],["2021-06-07",65531,0]],"VA":[["2016-01-01",5136,0],["2020-07-01",5877,0],["2020-08-21",22261,16384],["2020-09-04",22269,16392],["2020-11-04",5877,0],["2021-07-01",46845,0],["2022-10-01",47101,0],["2023-07-01",63485,0],["2026-06-01",65533,0]],"WA":[["2016-01-01",62719,0],["2019-06-30",62975,0],["2019-07-01",63487,0],["2022-01-01",65535,0]],"WV":[["2016-01-01",21748,0],["2018-01-01",21684,0],["2020-03-20",21684,1],["2021-07-01",22196,1],["2022-01-26",22196,0]],"WI":[["2016-01-01",4501,0],["2016-07-19",4533,32],["2016-07-29",4533,160],["2016-08-10",4501,128],["2016-09-18",4497,128],["2017-01-31",5521,128],["2018-12-16",5521,0],["2020-03-31",5529,0],["2020-06-10",5529,2],["2020-09-29",5533,6],["2020-10-08",5529,2],["2020-11-04",5529,0],["2022-01-19",5505,24],["2022-01-24",5529,24],["2022-02-16",5505,24],["2022-07-08",5505,0],["2024-07-05",5513,0]],"WY":[["2016-01-01",20977,0],["2021-07-01",20913,0],["2025-07-01",16817,0]]},"elections":["2016-11-08","2018-11-06","2020-11-03","2022-11-08","2024-11-05","2026-11-03"]};
       var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       var DAY = 864e5;
 
@@ -1916,7 +1921,12 @@
       function fmt(d){ return MONTHS[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10)) + ', ' + d.slice(0, 4); }
       function bits(m){ var c = 0; while (m) { c += m & 1; m >>>= 1; } return c; }
       function rowAt(rows, d){ var r = rows[0]; for (var i = 1; i < rows.length && rows[i][0] <= d; i++) r = rows[i]; return r; }
-      function step(k){ var n = data.options.length; return n ? Math.round(k / n * 11) : 0; }
+      function band(k){
+        var n = data.options.length;
+        if (!n) return 0;
+        k = Math.max(0, Math.min(k, n));
+        return n + 1 <= 5 ? Math.round(k * 4 / n) : Math.min(4, Math.floor(k * 5 / (n + 1)));
+      }
       function node(tag, attrs){ var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); return e; }
       function q(sel){ return root.querySelector(sel); }
       function dayIndex(d){ return Math.round((ms(d) - ms(data.start)) / DAY); }
@@ -1965,27 +1975,40 @@
         });
       }
 
-      // The options in their three groups, each under its own heading.
-      var GROUPS = { mail: 'Voting by mail', polls: 'Voting in person', registration: 'Registering' };
+      // The options in the site's four groups, in the order a voter meets them, each
+      // under its own heading. The API lists options in its own (stable) order; each
+      // item keeps that index, since bit i of every mask is option i.
+      var GROUPS = [
+        ['registration', 'Registering'],
+        ['mail_request', 'Getting a mail ballot'],
+        ['mail_return', 'Returning a mail ballot'],
+        ['polls', 'Voting in person']
+      ];
       function buildList(){
         while (list.firstChild) list.removeChild(list.firstChild);
-        var ul = null;
-        items = data.options.map(function (o, i) {
-          if (!i || o[1] !== data.options[i - 1][1]) {
-            var h = document.createElement('div');
-            h.className = 'tpm-grp';
-            h.id = 'tpm-grp-' + o[1];
-            h.textContent = GROUPS[o[1]] || o[1];
-            ul = document.createElement('ul');
-            ul.setAttribute('aria-labelledby', h.id);
-            list.appendChild(h); list.appendChild(ul);
-          }
-          var li = document.createElement('li');
-          li.className = 'tpm-opt';
-          li.innerHTML = '<span class="mk" aria-hidden="true"></span><span class="lb"></span><span class="tr"><i></i></span><span class="ct"></span>';
-          li.querySelector('.lb').textContent = o[0];
-          ul.appendChild(li);
-          return { li: li, mk: li.querySelector('.mk'), bar: li.querySelector('.tr i'), ct: li.querySelector('.ct') };
+        items = new Array(data.options.length);
+        var known = GROUPS.map(function (g) { return g[0]; });
+        var groups = GROUPS.slice();
+        data.options.forEach(function (o) { if (known.indexOf(o[1]) < 0) { known.push(o[1]); groups.push([o[1], o[1]]); } });
+        groups.forEach(function (g) {
+          var idx = [];
+          data.options.forEach(function (o, i) { if (o[1] === g[0]) idx.push(i); });
+          if (!idx.length) return;
+          var h = document.createElement('div');
+          h.className = 'tpm-grp';
+          h.id = 'tpm-grp-' + g[0];
+          h.textContent = g[1];
+          var ul = document.createElement('ul');
+          ul.setAttribute('aria-labelledby', h.id);
+          list.appendChild(h); list.appendChild(ul);
+          idx.forEach(function (i) {
+            var li = document.createElement('li');
+            li.className = 'tpm-opt';
+            li.innerHTML = '<span class="mk" aria-hidden="true"></span><span class="lb"></span><span class="tr"><i></i></span><span class="ct"></span>';
+            li.querySelector('.lb').textContent = data.options[i][0];
+            ul.appendChild(li);
+            items[i] = { li: li, mk: li.querySelector('.mk'), bar: li.querySelector('.tr i'), ct: li.querySelector('.ct') };
+          });
         });
       }
 
@@ -2016,9 +2039,9 @@
       function update(){
         var s = snapshot(), n = data.options.length, isToday = cursor === today;
         Object.keys(tiles).forEach(function (code) {
-          var t = tiles[code], v = s.by[code], st = step(v.k);
-          t.base.setAttribute('fill', RAMP[st]);
-          t.label.setAttribute('fill', st >= 6 ? '#1b1d21' : '#fbfcfa');
+          var t = tiles[code], v = s.by[code], b = band(v.k);
+          t.base.setAttribute('fill', SEQ[b]);
+          t.label.setAttribute('fill', b >= 3 ? '#1b1d21' : '#fbfcfa');
           t.hatch.style.display = v.temp ? '' : 'none';
         });
         q('[data-tpm-date]').textContent = fmt(cursor);
@@ -2029,7 +2052,7 @@
         var v = active && s.by[active], when = isToday ? 'today' : fmt(cursor);
         q('[data-tpm-cap]').textContent = (v ? NAMES[active] || active : 'All 50 states and D.C.') + ' · ' + when;
         q('[data-tpm-head]').innerHTML = v
-          ? '<i class="sw" style="background:' + RAMP[step(v.k)] + '"></i>Offered <b>' + v.k + ' of ' + n + '</b> options'
+          ? '<i class="sw" style="background:' + SEQ[band(v.k)] + '"></i>Offered <b>' + v.k + ' of ' + n + '</b> options'
           : 'The typical state offered <b>' + s.median + ' of ' + n + '</b> options';
         items.forEach(function (it, i) {
           var c = s.per[i], yes = v ? (v.offered >> i) & 1 : 1;
