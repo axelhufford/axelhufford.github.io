@@ -1,0 +1,3 @@
+# GitHub Pages forwarded /movi to Movi's own domain; keep those links working.
+/movi https://movirank.com/ 301
+/movi/* https://movirank.com/:splat 301
