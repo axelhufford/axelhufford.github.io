@@ -79,18 +79,28 @@ for key, label in snap["groups"]:
     )
     groups += f'<div class="tpm-grp" id="tpm-grp-{key}">{html.escape(label, quote=False)}</div><ul aria-labelledby="tpm-grp-{key}">{items}</ul>'
 
-page = open("index.html", encoding="utf-8").read()
+page = before = open("index.html", encoding="utf-8").read()
 def put(pattern, text):
     global page
     page, k = re.subn(pattern, lambda m: m[1] + text + m[2], page, flags=re.S)
     if k != 1:
         sys.exit(f"Found {k} places for {pattern!r}; nothing changed.")
-put(r'(Baked from timesplacesandmanner\.org/api.*?var SNAP = )\{.*?\}(;\n)', json.dumps(snap, separators=(",", ":"), ensure_ascii=False))
+put(r'(Baked from timesplacesandmanner\.org/api.*?var SNAP = )\{.*?\}(;\n)', json.dumps(snap, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c"))
 put(r"(<span data-tpm-asof>)[^<]*(</span>)", f"as of {date}")
 put(r"(<span data-tpm-date>)[^<]*(</span>)", date)
 put(r'(<svg class="tpmmap"[^>]*aria-label=")[^"]*(")', f"Map of the 50 states and D.C., each shaded by how many of {n} voting options it offered on {date}, lighter for more.")
 put(r"(<div class=\"tpm-head\" data-tpm-head>).*?(</div>)", f"The typical state offers <b>{median} of {n}</b> options")
 put(r'(<div class="tpm-opts" data-tpm-opts>).*?(</div>\n\s*<div class="tpm-foot")', groups)
 put(r'(<div class="tpm-foot" data-tpm-foot>).*?(</div>\n)', foot)
+
+# A copy that differs only in its date is left alone, so there's a commit only when something changed.
+old_on = re.search(r'var SNAP = \{"as_of":"(\d{4}-\d\d-\d\d)"', before)
+if old_on:
+    o = old_on[1]
+    old_date = f"{months[int(o[5:7]) - 1]} {int(o[8:])}, {o[:4]}"
+    tpm = lambda t: t[t.index('class="tpm-live') : t.index("</section>", t.index('class="tpm-live'))] + re.search(r"Baked from timesplacesandmanner.*?\};\n", t, re.S)[0]
+    if tpm(page).replace(on, o).replace(date, old_date) == tpm(before):
+        print(f"No change since {o}.")
+        sys.exit()
 open("index.html", "w", encoding="utf-8").write(page)
 print(f"Baked as of {on}: {html.unescape(line)}; {hatched} hatched, {court} dashed.")
