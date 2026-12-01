@@ -1923,6 +1923,23 @@
       function iso(t){ return new Date(t).toISOString().slice(0, 10); }
       function fmt(d){ return MONTHS[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10)) + ', ' + d.slice(0, 4); }
       function bits(m){ var c = 0; while (m) { c += m & 1; m >>>= 1; } return c; }
+      // Today's date in the East, the clock the site's own builds use; '' if unknown.
+      function easternToday(){
+        try {
+          var p = {};
+          new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+            .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+          var d = p.year + '-' + p.month + '-' + p.day;
+          return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+        } catch (err) { return ''; }
+      }
+      // The feed is dated when the site was last built, and the daily rebuild can run
+      // hours into the day. A rule holds until the next one, so a fresh feed, read
+      // live, is dated today. One more than three days old keeps its own date.
+      function liveDate(asOf){
+        var d = easternToday();
+        return d > asOf && ms(d) - ms(asOf) <= 3 * DAY ? d : asOf;
+      }
       function rowAt(rows, d){ var r = rows[0]; for (var i = 1; i < rows.length && rows[i][0] <= d; i++) r = rows[i]; return r; }
       function band(k){
         var n = data.options.length;
@@ -2185,7 +2202,7 @@
             elections: (d.elections || []).map(function (e) { return e.date; }),
             states: d.states
           };
-          today = d.as_of;
+          today = liveDate(d.as_of);
           if (wasToday || cursor > today) cursor = today;
           if (codes) tiles = null;
           init();
