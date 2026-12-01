@@ -1450,7 +1450,9 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
-        transition: none !important;
+        /* Nothing moves, but colors still fade wherever a transition is set, so
+           the logos don't snap from gray to color on hover. */
+        transition-property: color, background-color, border-color, fill, stroke !important;
       }
       .reveal { opacity: 1; transform: none; }
       html { scroll-behavior: auto; }
