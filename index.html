@@ -130,6 +130,15 @@
         "creator": { "@id": "https://axelhufford.com/#person" }
       },
       {
+        "@type": "MobileApplication",
+        "name": "Movirank: Rank Movies & TV",
+        "url": "https://apps.apple.com/app/id6841715070",
+        "operatingSystem": "iOS",
+        "applicationCategory": "EntertainmentApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@id": "https://axelhufford.com/#person" }
+      },
+      {
         "@type": "WebSite",
         "name": "4th Quarter",
         "url": "https://4th-quarter-sooty.vercel.app/",
@@ -1123,6 +1132,15 @@
       border-left: 2px solid #C73B3B;
       border-radius: 3px;
     }
+    /* The App Store badge under the top 5. */
+    .movi-app {
+      display: inline-flex; align-items: center; gap: 14px; margin-top: 20px;
+      text-decoration: none; color: var(--muted);
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.03em;
+    }
+    .movi-app img { display: block; height: 40px; width: auto; }
+    .movi-app:hover span, .movi-app:focus-visible span { color: #C73B3B; }
+    .movi-app:focus-visible { outline: 2px solid #C73B3B; outline-offset: 3px; border-radius: 6px; }
     .movi-live-head {
       display: flex;
       justify-content: space-between;
@@ -1693,6 +1711,11 @@
           </div>
         </div>
         </div>
+        <!-- Outside the fold, so phones (where this section starts folded) still see it. -->
+        <a class="movi-app" href="https://apps.apple.com/app/id6841715070" target="_blank" rel="noopener noreferrer">
+          <img src="/app-store-badge.svg" alt="Download Movirank on the App Store" width="120" height="40" loading="lazy">
+          <span>Movirank is now on iPhone, free &rarr;</span>
+        </a>
       </section>
 
       <a href="https://4th-quarter-sooty.vercel.app" target="_blank" rel="noopener noreferrer" class="row row-4q reveal reveal-10">
