@@ -1637,7 +1637,7 @@
       <section class="ph-live mod reveal reveal-7" data-mod="ph" aria-labelledby="ph-live-title">
         <div class="ph-live-head mod-head">
           <span class="ph-live-title" id="ph-live-title">U.S. House if seats matched the vote</span>
-          <span class="ph-live-meta"><span data-updated>2026 results &middot; provisional &middot; as of Nov 27, 10:50 AM ET &middot; checked Nov 29</span> &middot; <a href="https://proportionalhouse.org" target="_blank" rel="noopener noreferrer" data-ph-link>full results &rarr;</a></span>
+          <span class="ph-live-meta"><span data-updated>2026 results &middot; provisional &middot; as of Nov 29</span> &middot; <a href="https://proportionalhouse.org" target="_blank" rel="noopener noreferrer" data-ph-link>full results &rarr;</a></span>
           <button class="mod-toggle" type="button" data-mod-toggle="ph" aria-expanded="true" aria-controls="ph-body" aria-labelledby="ph-live-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
         <div class="ph-live-body mod-body" id="ph-body">
@@ -2687,33 +2687,28 @@
       }
 
       // Election timestamps read in Eastern time, as on proportionalhouse.org
-      // (fmtAsOf in src/lib/results.ts, easternDate in src/lib/election.ts).
+      // (easternDate in src/lib/election.ts).
       function eastern(iso, opts){
         var ms = Date.parse(iso || ''); if (!isFinite(ms)) return '';
         opts.timeZone = 'America/New_York';
         try { return new Date(ms).toLocaleString('en-US', opts); } catch (e) { return ''; }
       }
-      function fmtAsOf(iso){ var s = eastern(iso, { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }); return s ? s + ' ET' : ''; }
       function easternDate(iso){ return eastern(iso, { month:'short', day:'numeric', year:'numeric' }); }
-      // "checked Nov 29" when the count was last checked on a later day than its
-      // newest numbers (a check that found nothing new), as on proportionalhouse.org.
-      function checkedNote(asOf, checked){
+      // "Dec 3": the day the count was last checked, or the day of its newest
+      // numbers if that is later. Day only, no time.
+      function asOfDay(asOf, checked){
         var c = Date.parse(checked || ''), a = Date.parse(asOf || '');
-        if (!isFinite(c) || (isFinite(a) && c <= a)) return '';
-        var day = eastern(checked, { month:'short', day:'numeric' });
-        if (!day || (isFinite(a) && eastern(asOf, { month:'short', day:'numeric' }) === day)) return '';
-        return 'checked ' + day;
+        var latest = isFinite(c) && (!isFinite(a) || c > a) ? checked : asOf;
+        return eastern(latest, { month:'short', day:'numeric' });
       }
 
       // Every string whose meaning changes with the election phase.
       function copyFor(data){
         var y = data.cycle || 2026;
         if (data.mode === 'results') {
-          var asOf = data.certified ? '' : fmtAsOf(data.asOf);
-          var checked = data.certified ? '' : checkedNote(data.asOf, data.checkedAt);
+          var asOf = data.certified ? '' : asOfDay(data.asOf, data.checkedAt);
           return {
-            meta: y + ' results · ' + (data.certified ? 'certified' : 'provisional') + (asOf ? ' · as of ' + asOf : '') +
-              (checked ? ' · ' + checked : ''),
+            meta: y + ' results · ' + (data.certified ? 'certified' : 'provisional') + (asOf ? ' · as of ' + asOf : ''),
             link: 'full results →',
             cap1: 'Under PR · ' + y + ' votes' + (data.certified ? '' : ' counted'),
             cap2: (data.allCalled ? 'As elected' : 'As elected so far') + ' (' + y + ')',
