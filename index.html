@@ -240,8 +240,8 @@
     }
     .masthead-links a {
       font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
       color: var(--muted);
       text-decoration: none;
       border: 1px solid var(--rule);
@@ -261,8 +261,8 @@
       gap: 4px 18px;
       margin-top: 20px;
       font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
     }
     .masthead-jump a {
       color: var(--muted);
@@ -276,9 +276,9 @@
     .section-label {
       scroll-margin-top: 8px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
       padding: 38px 0 14px;
@@ -311,7 +311,7 @@
     }
     .row-num {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.06em;
       color: var(--green);
     }
@@ -327,8 +327,8 @@
     .row-desc {
       display: block;
       font-family: var(--serif);
-      font-size: 1.05rem;
-      line-height: 1.5;
+      font-size: 1.1875rem;
+      line-height: 1.47;
       color: var(--muted);
       margin-top: 7px;
     }
@@ -338,7 +338,7 @@
       gap: 6px;
       justify-self: end;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.03em;
       white-space: nowrap;
       color: var(--muted);
@@ -568,10 +568,10 @@
       gap: 12px 20px;
       padding-top: 26px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
     .footer a {
@@ -588,32 +588,29 @@
     /* Live projection module */
     .ph-live {
       margin: 6px 0 2px;
-      padding: 20px 20px 22px;
-      background: rgba(124, 142, 200, 0.06);
-      border: 1px solid var(--rule);
-      border-left: 2px solid #4A5E8F;
-      border-radius: 3px;
+      padding: 18px 0 22px;
+      border-top: 2px solid #4A5E8F;
+      border-bottom: 1px solid var(--rule);
     }
     .ph-live-head {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 6px 16px;
+      gap: 2px;
       margin-bottom: 16px;
+      flex-direction: column;
     }
     .ph-live-title {
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.4;
     }
     .ph-live-meta {
       font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.04em;
-      color: var(--faint);
+      font-size: 0.8125rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
     .ph-live-meta a {
       color: var(--muted);
@@ -651,10 +648,10 @@
       align-items: center;
       gap: 7px;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.75rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
     }
     .map-legend .scale {
       width: 84px;
@@ -665,10 +662,10 @@
     .bars { display: grid; gap: 15px; }
     .bar-cap {
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
       margin-bottom: 4px;
     }
     .bar-val { font-size: 1.02rem; line-height: 1.2; margin-bottom: 7px; }
@@ -697,7 +694,7 @@
       padding-top: 13px;
       border-top: 1px solid var(--rule);
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
@@ -707,9 +704,9 @@
     .ph-today {
       margin-top: 5px;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.03em;
-      color: var(--faint);
+      color: var(--muted);
     }
     .ph-today .d { color: var(--dem); }
     .ph-today .r { color: var(--rep); }
@@ -723,11 +720,9 @@
       --tpm-accent: #0F6F7C;
       --tpm-bar: #255da4; /* the count scale's mid blue (decision 85) */
       margin: 6px 0 2px;
-      padding: 20px 20px 22px;
-      background: rgba(15, 111, 124, 0.04);
-      border: 1px solid var(--rule);
-      border-left: 2px solid var(--tpm-accent);
-      border-radius: 3px;
+      padding: 18px 0 22px;
+      border-top: 2px solid var(--tpm-accent);
+      border-bottom: 1px solid var(--rule);
     }
     .tpm-live .movi-live-meta a:hover { color: var(--tpm-accent); }
     .tpm-body {
@@ -774,7 +769,7 @@
       gap: 10px;
       margin-bottom: 2px;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.03em;
       color: var(--ink);
     }
@@ -784,7 +779,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.55);
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
@@ -833,9 +828,9 @@
       border: 0;
       background: none;
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       letter-spacing: 0.03em;
-      color: var(--faint);
+      color: var(--muted);
       cursor: pointer;
     }
     .tpm-ticks button:hover, .tpm-ticks button.on { color: var(--ink); }
@@ -853,11 +848,11 @@
     .tpm-colcap {
       margin-top: 12px;
       font-family: var(--mono);
-      font-size: 0.56rem;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-align: right;
-      color: var(--faint);
+      color: var(--muted);
     }
     /* One column grid for every row (subgrid), so each bar starts just past the
        longest label rather than at the far edge; each of the four groups gets
@@ -872,10 +867,10 @@
       grid-column: 1 / -1;
       margin: 7px 0 1px;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
     }
     .tpm-grp:first-child { margin-top: 0; }
     .tpm-opts ul {
@@ -892,7 +887,7 @@
       grid-template-columns: subgrid;
       grid-column: 1 / -1;
       align-items: center;
-      font-size: 0.79rem;
+      font-size: 0.9375rem;
       line-height: 1.3;
       transition: opacity 160ms var(--ease);
     }
@@ -903,7 +898,7 @@
     .tpm-opt .lb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tpm-opt .tr { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
     .tpm-opt .tr i { display: block; height: 100%; border-radius: 3px; background: var(--tpm-bar); transition: width 240ms var(--ease); }
-    .tpm-opt .ct { font-family: var(--mono); font-size: 0.7rem; text-align: right; color: var(--muted); }
+    .tpm-opt .ct { font-family: var(--mono); font-size: 0.8125rem; text-align: right; color: var(--muted); }
     .tpm-opt.no { opacity: 0.4; }
     .tpm-opt.no .mk { font-weight: 400; color: var(--muted); }
     /* A temporary rule: "*", its space always reserved so the bars never shift. */
@@ -914,7 +909,7 @@
       padding-top: 13px;
       border-top: 1px solid var(--rule);
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
@@ -958,11 +953,9 @@
       --gb-accent: #7D4896;
       --gb-hatch: rgba(29, 27, 24, 0.42);
       margin: 6px 0 2px;
-      padding: 20px 20px 22px;
-      background: rgba(125, 72, 150, 0.04);
-      border: 1px solid var(--rule);
-      border-left: 2px solid var(--gb-accent);
-      border-radius: 3px;
+      padding: 18px 0 22px;
+      border-top: 2px solid var(--gb-accent);
+      border-bottom: 1px solid var(--rule);
     }
     .gb-live .movi-live-meta a:hover { color: var(--gb-accent); }
     .gb-live .movi-live-title { text-wrap: balance; }
@@ -988,7 +981,7 @@
     .gb-label .short { display: none; }
     .gb-chief {
       font-family: var(--mono);
-      font-size: 0.56rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1039,7 +1032,7 @@
     .gb-bar span {
       flex: none;
       padding: 0 7px;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -1074,9 +1067,9 @@
       height: 14px;
       margin-top: 3px;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.75rem;
       letter-spacing: 0.06em;
-      color: var(--faint);
+      color: var(--muted);
     }
     .gb-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
     .gb-axis .first { transform: none; }
@@ -1095,7 +1088,7 @@
       flex: 1 1 340px;
       min-height: 3em; /* two lines, so hover notes don't shift the page */
       font-family: var(--mono);
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       line-height: 1.5;
       letter-spacing: 0.03em;
       color: var(--muted);
@@ -1108,10 +1101,10 @@
       flex-wrap: wrap;
       gap: 6px 14px;
       font-family: var(--mono);
-      font-size: 0.58rem;
+      font-size: 0.75rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
     }
     .gb-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .gb-legend i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
@@ -1127,41 +1120,38 @@
     /* Movi top-5 module */
     .movi-live {
       margin: 6px 0 2px;
-      padding: 20px 20px 22px;
-      background: rgba(199, 59, 59, 0.05);
-      border: 1px solid var(--rule);
-      border-left: 2px solid #C73B3B;
-      border-radius: 3px;
+      padding: 18px 0 22px;
+      border-top: 2px solid #C73B3B;
+      border-bottom: 1px solid var(--rule);
     }
     /* The App Store badge under the top 5. */
     .movi-app {
       display: inline-flex; align-items: center; gap: 14px; margin-top: 20px;
       text-decoration: none; color: var(--muted);
-      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.03em;
+      font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.03em;
     }
     .movi-app img { display: block; height: 40px; width: auto; }
     .movi-app:hover span, .movi-app:focus-visible span { color: #C73B3B; }
     .movi-app:focus-visible { outline: 2px solid #C73B3B; outline-offset: 3px; border-radius: 6px; }
     .movi-live-head {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 6px 16px;
+      gap: 2px;
       margin-bottom: 18px;
+      flex-direction: column;
     }
     .movi-live-title {
-      font-family: var(--mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.4;
     }
     .movi-live-meta {
       font-family: var(--mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.04em;
-      color: var(--faint);
+      font-size: 0.8125rem;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
     .movi-live-meta a {
       color: var(--muted);
@@ -1175,7 +1165,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
@@ -1185,7 +1175,7 @@
     .movi-group-meta {
       letter-spacing: 0.04em;
       text-transform: none;
-      color: var(--faint);
+      color: var(--muted);
     }
     .movi-grid {
       display: grid;
@@ -1234,21 +1224,21 @@
       background: #C73B3B;
       color: #F5F4EF;
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: 0.75rem;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .movi-title {
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       font-weight: 500;
       line-height: 1.2;
       margin-top: 6px;
     }
     .movi-year {
-      font-size: 0.66rem;
-      color: var(--faint);
+      font-size: 0.75rem;
+      color: var(--muted);
       margin-top: 1px;
     }
     @media (hover: hover) {
@@ -1261,11 +1251,9 @@
     /* My teams module */
     .teams-live {
       margin: 6px 0 2px;
-      padding: 20px 20px 22px;
-      background: rgba(249, 115, 22, 0.05);
-      border: 1px solid var(--rule);
-      border-left: 2px solid #B45309;
-      border-radius: 3px;
+      padding: 18px 0 22px;
+      border-top: 2px solid #B45309;
+      border-bottom: 1px solid var(--rule);
     }
     .teams-grid {
       display: grid;
@@ -1297,8 +1285,8 @@
     }
     .team-cups svg { width: 26px; height: 26px; flex: none; }
     .team-title-name {
-      font-size: 0.66rem;
-      color: var(--faint);
+      font-size: 0.75rem;
+      color: var(--muted);
       margin-top: 2px;
     }
     @media (hover: hover) {
@@ -1329,10 +1317,10 @@
     .brief-meta {
       display: block;
       font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--faint);
+      color: var(--muted);
     }
     .brief-case {
       display: block;
@@ -1348,8 +1336,8 @@
     .brief-title {
       display: block;
       font-family: var(--serif);
-      font-size: 1rem;
-      line-height: 1.5;
+      font-size: 1.1875rem;
+      line-height: 1.47;
       color: var(--muted);
       margin-top: 6px;
     }
@@ -1375,7 +1363,7 @@
       .masthead-jump { margin-top: 16px; }
       .footer a { display: inline-block; padding: 10px 3px; margin: -10px -3px; }
       .movi-live-meta a, .ph-live-meta a { display: inline-block; padding: 8px 0; margin: -8px 0; }
-      .map-legend, .gb-legend, .gb-axis, .bar-cap { font-size: 0.66rem; }
+      .map-legend, .gb-legend, .gb-axis { font-size: 0.75rem; }
       .gb-axis { height: 16px; }
       .mod-head { position: relative; padding-right: 40px; }
       .mod-toggle {
@@ -1406,49 +1394,56 @@
         margin: 0 -12px;
       }
       .brief .row-domain { grid-column: 1; grid-row: 2; justify-self: start; }
+      /* The logo beside the name; the description and domain take the full width under them. */
       .row {
-        grid-template-columns: 72px minmax(0, 1fr);
-        row-gap: 10px;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px 14px;
         padding: 20px 12px;
         margin: 0 -12px;
       }
       .row-num { display: none; }
-      .row-logo { grid-row: 1 / 3; align-self: center; }
-      .row-main { grid-column: 2; }
-      .row-domain { grid-column: 2; grid-row: 2; justify-self: start; }
+      .row-logo { grid-column: 1; grid-row: 1; justify-content: flex-start; }
+      .row-main { display: contents; }
+      .row-name { grid-column: 2; grid-row: 1; }
+      .row-desc { grid-column: 1 / -1; margin-top: 0; }
+      .row-domain { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+      .row-logo svg { width: 40px; height: 40px; }
+      .logo-4q svg { width: 36px; height: 36px; }
+      .logo-frame { width: 17px; height: 22px; }
+      .frame-num { font-size: 9px; }
       .row-domain-2 { align-items: flex-start; }
-      .gb-live { padding: 18px 16px 20px; }
+      .gb-live { padding: 16px 0 20px; }
       .gb-chart { gap: 7px 9px; }
-      .gb-label { font-size: 0.72rem; }
+      .gb-label { font-size: 0.8125rem; }
       .gb-label .full { display: none; }
       .gb-label .short { display: inline; }
       .gb-chief { margin-left: 5px; }
       .gb-track { height: 18px; }
       .gb-note { flex-basis: 100%; min-height: 3em; }
-      .ph-live { padding: 18px 16px 20px; }
+      .ph-live { padding: 16px 0 20px; }
       .ph-live-body { grid-template-columns: 1fr; gap: 18px; }
-      .tpm-live { padding: 18px 16px 20px; }
+      .tpm-live { padding: 16px 0 20px; }
       .tpm-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .tpm-map-wrap .tpmmap, .tpm-scrub { max-width: 300px; }
       .tpm-range { height: 30px; }
       .tpm-range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
       .tpm-ticks { height: 26px; }
-      .tpm-ticks button { padding: 5px 4px; font-size: 0.66rem; }
+      .tpm-ticks button { padding: 5px 4px; font-size: 0.75rem; }
       .tpm-opts { grid-template-columns: 12px minmax(0, max-content) minmax(36px, 1fr) 2em; column-gap: 8px; }
-      .tpm-opt { font-size: 0.8rem; }
+      .tpm-opt { font-size: 0.9375rem; }
       .tpm-opt .lb { white-space: normal; }
       .usmap { max-width: 260px; }
-      .movi-live { padding: 18px 16px 20px; }
+      .movi-live { padding: 16px 0 20px; }
       .movi-grid { gap: 7px; }
-      .movi-title { font-size: 0.66rem; }
-      .movi-year { font-size: 0.66rem; }
-      .movi-rank { width: 16px; height: 16px; font-size: 0.58rem; top: 4px; left: 4px; }
-      .teams-live { padding: 18px 16px 20px; }
+      .movi-title { font-size: 0.75rem; }
+      .movi-year { font-size: 0.75rem; }
+      .movi-rank { width: 20px; height: 20px; font-size: 0.75rem; top: 4px; left: 4px; }
+      .teams-live { padding: 16px 0 20px; }
       .teams-grid { gap: 8px; }
       .team-logo { padding: 9px; border-radius: 6px; }
       .team-cups { font-size: 0.85rem; margin-top: 7px; gap: 4px; }
       .team-cups svg { width: 21px; height: 21px; }
-      .team-title-name { font-size: 0.64rem; }
+      .team-title-name { font-size: 0.75rem; }
     }
 
     @media (min-width: 721px) {
@@ -1459,8 +1454,8 @@
         margin: 0 -22px;
       }
       .row-name { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
-      .row-desc { font-size: 1rem; }
-      .row-num, .row-domain { font-size: 0.76rem; }
+      .row-desc { font-size: 1.1875rem; }
+      .row-num, .row-domain { font-size: 0.8125rem; }
       .logo-gb svg { width: 60px; height: 60px; }
       .logo-ph svg { width: 62px; height: 62px; }
       .logo-tpm svg { width: 58px; height: 58px; }
@@ -1468,10 +1463,10 @@
       .logo-frame { width: 26px; height: 33px; }
       .frame-num { font-size: 13px; }
       .sprocket { width: 7px; }
-      .footer { font-size: 0.75rem; }
-      .gb-live { padding: 22px 24px 24px; }
-      .ph-live { padding: 22px 24px 24px; }
-      .tpm-live { padding: 22px 24px 24px; }
+      .footer { font-size: 0.8125rem; }
+      .gb-live { padding: 20px 0 26px; }
+      .ph-live { padding: 20px 0 26px; }
+      .tpm-live { padding: 20px 0 26px; }
       /* Wider than the House map: this one sits beside 16 options in four groups. */
       .tpmmap, .tpm-scrub { max-width: 380px; }
       .usmap { max-width: 320px; }
