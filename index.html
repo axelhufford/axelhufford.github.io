@@ -1106,6 +1106,18 @@
       text-transform: uppercase;
       color: var(--muted);
     }
+    /* A credit under the Good Behaviour module: where a library lists the site. */
+    .gb-cred {
+      flex: 1 1 100%;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .gb-cred a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .gb-cred a:hover { color: var(--ink); }
     .gb-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .gb-legend i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
     .gb-legend .sw-r { background: var(--gb-r); }
@@ -1597,6 +1609,7 @@
             <span><i class="sw-d"></i>Democratic</span>
             <span><i class="sw-v"></i>Vacant</span>
           </div>
+          <p class="gb-cred">Listed in the Law Library of Congress&rsquo;s <a href="https://guides.loc.gov/supreme-court-nominations/judicial-nominations#s-lib-ctab-32112686-3" target="_blank" rel="noopener noreferrer">U.S. Supreme Court Nominations research guide&nbsp;&#8599;</a></p>
         </div>
         </div>
       </section>
