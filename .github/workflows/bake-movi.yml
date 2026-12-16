@@ -1,4 +1,4 @@
-# Once a day, refreshes the Movi module's top-5 films and shows and saves their posters into
+# Once a day, refreshes the Movi module's top-5 films and shows and saves their posters (posters/) into
 # the site (see .github/scripts/bake-movi.py), so visitors' browsers load nothing from
 # Firestore or TMDB. Commits to main, which deploys the site, only when something changed.
 name: Refresh the Movi top 5
@@ -25,10 +25,10 @@ jobs:
       - run: python3 .github/scripts/bake-movi.py
       - name: Commit if it changed
         run: |
-          git add -A index.html movi
+          git add -A index.html posters
           if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
           # The script may touch only the page and the posters.
-          if git diff --cached --name-only | grep -vE '^(index\.html|movi/.+)$'; then echo "Unexpected files changed."; exit 1; fi
+          if git diff --cached --name-only | grep -vE '^(index\.html|posters/.+)$'; then echo "Unexpected files changed."; exit 1; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Movi module: refresh the top 5"

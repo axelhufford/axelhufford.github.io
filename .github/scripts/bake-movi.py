@@ -2,7 +2,7 @@
 """Refreshes the Movi module: the top-5 films and shows, and their posters, saved into the site.
 
 Visitors' browsers load nothing from Firestore or TMDB: this script reads Axel's public Movi
-profile, saves each poster to movi/, and rewrites the module's built-in list in index.html.
+profile, saves each poster to posters/, and rewrites the module's built-in list in index.html.
 Run from the repo's root: python3 .github/scripts/bake-movi.py
 """
 import html
@@ -16,7 +16,7 @@ import urllib.request
 PROFILE = ("https://firestore.googleapis.com/v1/projects/movi-3c57a/databases/(default)"
            "/documents/profiles/lF7taXh4NETa3h2UPZI6SGnWWcj2?mask.fieldPaths=movies&mask.fieldPaths=tvShows")
 TMDB = "https://image.tmdb.org/t/p/w342"
-DIR = pathlib.Path("movi")
+DIR = pathlib.Path("posters")
 POSTER = re.compile(r"^/[A-Za-z0-9]+\.(jpg|png)$")
 
 
@@ -57,7 +57,7 @@ for item in films + shows:
         if not data.startswith((b"\xff\xd8", b"\x89PNG")):
             sys.exit(f"{p} isn't an image; nothing changed.")
         (DIR / name).write_bytes(data)
-    item["poster"] = "/movi/" + name
+    item["poster"] = "/posters/" + name
 page = pathlib.Path("index.html")
 t = page.read_text()
 
@@ -110,4 +110,4 @@ page.write_text(t)
 for f in DIR.iterdir():  # posters no longer in the top 5
     if f.name not in keep:
         f.unlink()
-print(f"Top 5 of {totals['films']} films and {totals['shows']} shows; {len(keep)} posters in movi/.")
+print(f"Top 5 of {totals['films']} films and {totals['shows']} shows; {len(keep)} posters in posters/.")
