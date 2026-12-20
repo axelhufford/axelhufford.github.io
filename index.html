@@ -1521,7 +1521,7 @@
       </nav>
     </header>
 
-    <h2 class="section-label reveal reveal-2" id="projects">Projects &mdash; Selected Work</h2>
+    <h2 class="section-label reveal reveal-2" id="projects">Projects: Selected Work</h2>
 
     <section aria-labelledby="projects">
       <a href="https://timesplacesandmanner.org" target="_blank" rel="noopener noreferrer" class="row row-tpm reveal reveal-2">
@@ -1807,7 +1807,7 @@
       </section>
     </section>
 
-    <h2 class="section-label reveal reveal-12" id="writing">Legal Writing &mdash; Selected Briefs</h2>
+    <h2 class="section-label reveal reveal-12" id="writing">Legal Writing: Selected Briefs</h2>
 
     <section class="briefs" aria-labelledby="writing">
       <a href="https://www.citizensforethics.org/wp-content/uploads/2026/10/20261020131921054_25-1017-bsac-Electronic-Privacy-Information-Center.pdf" target="_blank" rel="noopener noreferrer" class="brief reveal reveal-12">
@@ -2390,7 +2390,7 @@
       function vacancyNote(segs, i){
         var v = segs[i], days = Math.round(((v[2] ? ms(v[2]) : TODAY) - ms(v[1])) / DAY);
         var before = segs[i - 1], after = segs[i + 1];
-        var out = 'Seat vacant <b>' + days.toLocaleString('en-US') + ' days</b> · ' + fmt(v[1]) + ' – ' + (v[2] ? fmt(v[2]) : 'today');
+        var out = 'Seat vacant <b>' + days.toLocaleString('en-US') + ' days</b> · ' + fmt(v[1]) + ' to ' + (v[2] ? fmt(v[2]) : 'today');
         if (before && after && before[0] === 't' && after[0] === 't') out += ' · ' + esc(before[3]) + ' → ' + esc(after[3]);
         return out;
       }
