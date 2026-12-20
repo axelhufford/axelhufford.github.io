@@ -61,7 +61,7 @@ say = lambda k: f"all {n}" if k == n else "none" if k == 0 else f"just {k}"
 ks = [k for k, x in enumerate(dist) if x]
 top, bottom = ks[-1], ks[0]
 allof = f"all {n}" if top == n else str(top)
-line = f"All {total} {offers(total)} {allof}" if top == bottom else f"{dist[top]} {offers(dist[top])} {allof} &middot; {dist[bottom]} {offers(dist[bottom])} {say(bottom)}"
+line = f"All {total} {offers(total)} {allof}" if top == bottom else f"{dist[top]} {'jurisdiction' if dist[top] == 1 else 'jurisdictions'} {offers(dist[top])} {allof} &middot; {dist[bottom]} {offers(dist[bottom])} {say(bottom)}"
 foot = line
 if hatched:
     foot += '<span class="tpm-key"><i class="hs"></i>hatched: a temporary rule</span>'
