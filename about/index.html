@@ -200,6 +200,7 @@
     .masthead-links a:focus-visible,
     .masthead-jump a:focus-visible,
     .tl-piece:focus-visible,
+    .tl-link:focus-visible,
     .tl-more summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
 
     /* Timeline. The words and logos come from about/timeline.json, written in by
@@ -323,6 +324,17 @@
     }
     .tl-role { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.4; margin-top: 7px; }
     .tl-line { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.47; color: var(--muted); margin-top: 2px; text-wrap: pretty; }
+    .tl-link {
+      display: inline-block;
+      padding: 8px 0;
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 220ms var(--ease);
+    }
     .tl-minor .tl-org { font-size: 1.5rem; line-height: 1.15; margin-top: 3px; }
     .tl-minor .tl-role { font-size: 1.1875rem; color: var(--muted); margin-top: 2px; }
 
@@ -385,6 +397,8 @@
     .tl-piece:focus-visible .tl-piece-title { color: var(--green); }
     @media (hover: hover) {
       .tl-piece:hover .tl-piece-title { color: var(--green); }
+      .tl-link:hover { color: var(--green); }
+      .tl-link:hover .arrow,
       .tl-piece:hover .arrow { transform: translateX(4px); }
       .tl-more summary:hover { color: var(--green); }
       .footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -485,7 +499,7 @@
     <header class="masthead">
       <h1>Axel Hufford<span class="dot">.</span></h1>
       <!-- intro:start -->
-<p class="masthead-bio">I’m an appellate lawyer in Washington, D.C. I work on election law and separation of powers, and I build websites about voting rules, the federal courts, and Congress.</p>
+<p class="masthead-bio">I’m an appellate lawyer in Washington, D.C. I work on election law and the separation of powers, and I build websites about voting rules, the federal courts, and Congress.</p>
 <!-- intro:end -->
       <nav class="masthead-jump" aria-label="This page">
         <a href="/"><span class="arrow" aria-hidden="true">&larr;</span>Home</a>
@@ -639,7 +653,7 @@
 <p class="tl-dates">Nov 2025–present</p>
 <h3 class="tl-org">Jenner &amp; Block</h3>
 <p class="tl-role">Associate, Appellate Practice</p>
-<p class="tl-line">I focus on election law, separation of powers, and the First Amendment.</p>
+<a class="tl-link" href="https://www.jenner.com/en/people/axel-j-hufford" target="_blank" rel="noopener noreferrer">Firm profile <span class="arrow" aria-hidden="true">&rarr;</span></a>
 </div>
 </div>
 <ol class="tl-inside">

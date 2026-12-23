@@ -1,5 +1,5 @@
 {
-  "intro": "I’m an appellate lawyer in Washington, D.C. I work on election law and separation of powers, and I build websites about voting rules, the federal courts, and Congress.",
+  "intro": "I’m an appellate lawyer in Washington, D.C. I work on election law and the separation of powers, and I build websites about voting rules, the federal courts, and Congress.",
 
   "logos": {
     "dartmouth": { "file": "dartmouth.svg", "alt": "Dartmouth", "plate": "#00693E", "width": 100 },
@@ -82,7 +82,7 @@
     {
       "id": "present", "size": "major", "logo": "jenner", "year": "2025", "dates": "Nov 2025–present",
       "org": "Jenner & Block", "role": "Associate, Appellate Practice",
-      "line": "I focus on election law, separation of powers, and the First Amendment.",
+      "link": { "label": "Firm profile", "url": "https://www.jenner.com/en/people/axel-j-hufford" },
       "inside": [
         {
           "branch": "Projects", "year": "2026",

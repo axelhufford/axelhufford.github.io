@@ -46,6 +46,9 @@ def stop(s, level):
            f'<p class="tl-role">{esc(s["role"])}</p>']
     if s.get("line"):
         out.append(f'<p class="tl-line">{esc(s["line"])}</p>')
+    if s.get("link"):
+        out.append(f'<a class="tl-link" {link(s["link"]["url"])}>{esc(s["link"]["label"])} '
+                   '<span class="arrow" aria-hidden="true">&rarr;</span></a>')
     out += ['</div>', '</div>']
     if s.get("inside"):
         out.append('<ol class="tl-inside">')
