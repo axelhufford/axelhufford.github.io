@@ -9,6 +9,7 @@
     "ldf": { "file": "ldf.png", "alt": "Legal Defense Fund", "plate": "#1A284E", "width": 88 },
     "jenner": { "file": "jenner-block.svg", "alt": "Jenner & Block", "width": 108 },
     "nyag": { "file": "ny-attorney-general.svg", "alt": "Seal of the New York State Attorney General", "width": 48 },
+    "knicks": { "file": "../knicks.png", "alt": "New York Knicks", "width": 56 },
     "doj": { "text": "DOJ" },
     "sdny": { "text": "S.D.N.Y." },
     "ca2": { "text": "2d Cir." }
@@ -84,6 +85,10 @@
       "org": "Jenner & Block", "role": "Associate, Appellate Practice",
       "link": { "label": "Firm profile", "url": "https://www.jenner.com/en/people/axel-j-hufford" },
       "inside": [
+        {
+          "tucked": true, "logo": "knicks", "year": "2026", "dates": "Jun 13, 2026",
+          "org": "Knicks win the championship", "role": "I had no role in this."
+        },
         {
           "branch": "Projects", "year": "2026",
           "items": [

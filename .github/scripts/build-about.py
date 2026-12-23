@@ -7,7 +7,7 @@ file, then run this from the root of the repo:
 
 The words are written into the page itself, so it reads the same without JavaScript.
 """
-import html, json, pathlib, re, sys
+import html, json, os, pathlib, re, sys
 
 PAGE = pathlib.Path("about/index.html")
 DATA = json.loads(pathlib.Path("about/timeline.json").read_text(encoding="utf-8"))
@@ -19,7 +19,7 @@ esc = lambda s: html.escape(s, quote=True)
 def need(path):
     if not path.exists():
         sys.exit(f"{path} is missing; nothing changed.")
-    return f"/{path}"
+    return "/" + os.path.normpath(path).replace(os.sep, "/")
 
 
 def link(url):
@@ -52,7 +52,7 @@ def stop(s, level):
     out += ['</div>', '</div>']
     if s.get("inside"):
         out.append('<ol class="tl-inside">')
-        out += [branch(x, level + 1) if "branch" in x else stop(x, level + 1) for x in s["inside"]]
+        out += [inside(x, level + 1) for x in s["inside"]]
         out.append('</ol>')
     return "\n".join(out + ['</li>'])
 
@@ -66,6 +66,23 @@ def piece(p, level):
             f'<span class="tl-piece-title">{title}</span>{note}'
             f'<span class="tl-piece-meta">{esc(p["meta"])} <span class="arrow" aria-hidden="true">&rarr;</span></span>'
             f'</span></a></li>')
+
+
+def tucked(s, level):
+    """An entry folded into a bare dot on the line. Clicking the dot opens it."""
+    return "\n".join([
+        f'<li class="tl-stop tl-minor tl-tucked" data-year="{esc(s["year"])}" data-nosnippet>',
+        f'<details><summary aria-label="{esc(s["dates"])}"></summary>',
+        '<div class="tl-row">', plate(s["logo"]), '<div class="tl-text">',
+        f'<p class="tl-dates">{esc(s["dates"])}</p>',
+        f'<h{level} class="tl-org">{esc(s["org"])}</h{level}>',
+        f'<p class="tl-role">{esc(s["role"])}</p>',
+        '</div>', '</div>', '</details>', '</li>'])
+
+
+def inside(x, level):
+    kind = branch if "branch" in x else tucked if x.get("tucked") else stop
+    return kind(x, level)
 
 
 def branch(b, level):
