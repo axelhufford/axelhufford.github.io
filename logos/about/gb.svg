@@ -1,0 +1,13 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><style>.gb-lb-1,.gb-lb-4{fill:#AE3C33}.gb-lb-2,.gb-lb-3{fill:#2D5CA3}.gb-lb-5{fill:#AEA594}.gb-logo-hatch line{stroke:#7D4896;stroke-width:1.4}</style>
+<defs>
+<pattern class="gb-logo-hatch" id="gb-logo-hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="4"/>
+</pattern>
+</defs>
+<rect class="gb-lb gb-lb-1" x="4" y="9" width="27" height="13" rx="2"/>
+<rect x="32" y="9" width="10" height="13" fill="url(#gb-logo-hatch)"/>
+<rect class="gb-lb gb-lb-2" x="43" y="9" width="17" height="13" rx="2"/>
+<rect class="gb-lb gb-lb-3" x="4" y="25.5" width="15" height="13" rx="2"/>
+<rect class="gb-lb gb-lb-4" x="20" y="25.5" width="40" height="13" rx="2"/>
+<rect class="gb-lb gb-lb-5" x="4" y="42" width="56" height="13" rx="2"/>
+</svg>
