@@ -1,0 +1,114 @@
+{
+  "intro": "I’m an appellate lawyer in Washington, D.C. I work on election law and separation of powers, and I build websites about voting rules, the federal courts, and Congress.",
+
+  "logos": {
+    "dartmouth": { "file": "dartmouth.svg", "alt": "Dartmouth", "plate": "#00693E", "width": 100 },
+    "deloitte": { "file": "deloitte.svg", "alt": "Deloitte", "plate": "#000000", "width": 88 },
+    "fulbright": { "file": "fulbright-korea.png", "alt": "Fulbright Korea", "plate": "#003DA5", "width": 98 },
+    "stanford": { "file": "stanford-law.png", "alt": "Stanford Law School", "plate": "#8C1515", "width": 88 },
+    "ldf": { "file": "ldf.png", "alt": "Legal Defense Fund", "plate": "#1A284E", "width": 88 },
+    "jenner": { "file": "jenner-block.svg", "alt": "Jenner & Block", "width": 108 },
+    "nyag": { "file": "ny-attorney-general.svg", "alt": "Seal of the New York State Attorney General", "width": 48 },
+    "doj": { "text": "DOJ" },
+    "sdny": { "text": "S.D.N.Y." },
+    "ca2": { "text": "2d Cir." }
+  },
+
+  "timeline": [
+    {
+      "size": "minor", "logo": "doj", "year": "2015", "dates": "Summer 2015",
+      "org": "U.S. Department of Justice", "role": "Intern, Office of International Affairs",
+      "line": "Worked on extradition and legal assistance requests."
+    },
+    {
+      "size": "major", "logo": "dartmouth", "year": "2016", "dates": "2016",
+      "org": "Dartmouth College", "role": "BA, Government and Asian and Middle Eastern Studies"
+    },
+    {
+      "size": "major", "logo": "deloitte", "year": "2016", "dates": "Oct 2016–Jun 2018",
+      "org": "Deloitte", "role": "Business Analyst",
+      "line": "Federal government consulting practice."
+    },
+    {
+      "size": "major", "logo": "fulbright", "year": "2018", "dates": "Aug 2018–Jul 2019",
+      "org": "Fulbright Korea", "role": "High school English teacher",
+      "line": "A year of teaching in Samcheonpo, South Korea."
+    },
+    {
+      "size": "major", "logo": "stanford", "year": "2019", "dates": "2019–2022",
+      "org": "Stanford Law School", "role": "JD",
+      "inside": [
+        {
+          "size": "minor", "logo": "nyag", "year": "2020", "dates": "Summer 2020",
+          "org": "New York Attorney General", "role": "Summer Legal Fellow, Civil Rights Bureau"
+        },
+        {
+          "branch": "Writing", "year": "2020", "dates": "2020–2021",
+          "line": "On voting in a pandemic, with the Stanford-MIT Healthy Elections Project.",
+          "items": [
+            { "title": "How South Korea Conducted Its Elections During the Pandemic", "meta": "Lawfare · Aug 7, 2020 · Co-author", "url": "https://www.lawfaremedia.org/article/comparative-case-study-how-south-korea-conducted-its-elections-during-pandemic" },
+            { "title": "The Rise of Ballot Drop Boxes Due to the Coronavirus", "meta": "Lawfare · Aug 27, 2020", "url": "https://www.lawfaremedia.org/article/rise-ballot-drop-boxes-due-coronavirus" },
+            { "title": "What’s Going On With the Postal Service?", "meta": "Lawfare · Sep 1, 2020", "url": "https://www.lawfaremedia.org/article/whats-going-postal-service" }
+          ],
+          "more_label": "More writing",
+          "more": [
+            { "title": "New Hampshire’s 2020 Elections in the Wake of the Coronavirus", "meta": "Lawfare · Aug 5, 2020 · Co-author", "url": "https://www.lawfaremedia.org/article/new-hampshires-2020-elections-wake-coronavirus" },
+            { "title": "Ballot Drop Boxes in the 2020 Elections", "meta": "Healthy Elections Project · 2021 · PDF", "url": "https://web.mit.edu/healthyelections/www/sites/default/files/2021-06/Ballot_Drop_Boxes.pdf" },
+            { "title": "Secrecy Sleeves and the “Naked Ballot”", "meta": "Healthy Elections Project · Mar 10, 2021 · Co-author", "url": "https://web.mit.edu/healthyelections/www/final-reports/secrecy-sleeves-naked-ballot.html" }
+          ]
+        },
+        {
+          "size": "minor", "logo": "ldf", "year": "2020", "dates": "Fall 2020",
+          "org": "NAACP Legal Defense Fund", "role": "Extern"
+        },
+        {
+          "size": "minor", "logo": "jenner", "year": "2021", "dates": "Summer 2021",
+          "org": "Jenner & Block", "role": "Summer Associate"
+        }
+      ]
+    },
+    {
+      "size": "major", "logo": "jenner", "year": "2022", "dates": "Oct 2022–Aug 2023",
+      "org": "Jenner & Block", "role": "Associate", "line": "Washington, D.C."
+    },
+    {
+      "size": "major", "logo": "sdny", "year": "2023", "dates": "Sep 2023–Aug 2024",
+      "org": "U.S. District Court, S.D.N.Y.", "role": "Law clerk to Judge Ronnie Abrams"
+    },
+    {
+      "size": "major", "logo": "ca2", "year": "2024", "dates": "Aug 2024–Aug 2025",
+      "org": "U.S. Court of Appeals, Second Circuit", "role": "Law clerk to Judge Alison J. Nathan"
+    },
+    {
+      "id": "present", "size": "major", "logo": "jenner", "year": "2025", "dates": "Nov 2025–present",
+      "org": "Jenner & Block", "role": "Associate, Appellate Practice",
+      "line": "I focus on election law, separation of powers, and the First Amendment.",
+      "inside": [
+        {
+          "branch": "Projects", "year": "2026",
+          "items": [
+            { "title": "Times, Places and Manner", "icon": "tpm.svg", "note": "Voting rules in every state since 2016.", "meta": "timesplacesandmanner.org", "url": "https://timesplacesandmanner.org" },
+            { "title": "Good Behaviour", "icon": "gb.svg", "note": "A seat-by-seat history of the federal courts.", "meta": "goodbehaviour.org", "url": "https://goodbehaviour.org" },
+            { "title": "The Proportional House", "icon": "ph.svg", "note": "The U.S. House under proportional representation.", "meta": "proportionalhouse.org", "url": "https://proportionalhouse.org" }
+          ]
+        },
+        {
+          "branch": "Briefs", "year": "2026",
+          "line": "Two amicus briefs at the Supreme Court.",
+          "items": [
+            { "title": "United States Postal Service v. California", "italic": true, "meta": "Sep 2026 · PDF", "url": "https://www.supremecourt.gov/DocketPDF/26/26A305/423270/20260908102857397_26A305%20bsac%20Bipartisan%20Current%20and%20Former%20Members%20of%20Congress.pdf" },
+            { "title": "Republican National Committee v. Mi Familia Vota", "italic": true, "meta": "Oct 2026 · PDF", "url": "https://www.citizensforethics.org/wp-content/uploads/2026/10/20261020131921054_25-1017-bsac-Electronic-Privacy-Information-Center.pdf" }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "contact": {
+    "label": "Get in touch",
+    "links": [
+      { "label": "Email", "url": "mailto:axel.hufford@gmail.com" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/axelhufford/" }
+    ]
+  }
+}
