@@ -8,7 +8,8 @@
   <meta name="author" content="Axel Hufford" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="msvalidate.01" content="F574A3C21D1ED27B40D8FC4FDFCDBD00" />
-  <meta name="theme-color" content="#F5F4EF" />
+  <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Axel Hufford" />
   <meta property="og:title" content="Axel Hufford" />
@@ -1502,6 +1503,79 @@
       .tpmmap, .tpm-scrub { max-width: 380px; }
       .usmap { max-width: 320px; }
       .bar-val { font-size: 1.12rem; }
+    }
+
+    /* Dark mode: follows the device's setting. The maps and bars keep their data colors;
+       what changes is the page around them and anything drawn in ink. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171613;
+        --ink: #ECE9E0;
+        --rule: #35322B;
+        --muted: #A8A394;
+        --faint: #6E6A5E;
+        --green: #4DB083;
+        --dem: #6E9FEC;
+        --rep: #E57373;
+      }
+      html { color-scheme: dark; }
+      body { border-top-color: #00693E; }
+      ::selection { background: #00693E; color: #ECE9E0; }
+
+      .row-tpm  { --accent: #55B6C4; --tint: rgba(85, 182, 196, 0.09); }
+      .row-gb   { --accent: #BE92D4; --tint: rgba(190, 146, 212, 0.09); }
+      .row-ph   { --accent: #9AACE0; --tint: rgba(154, 172, 224, 0.09); }
+      .row-movi { --accent: #EC7C7C; --tint: rgba(236, 124, 124, 0.08); }
+      .row-4q   { --accent: #EB9A55; --tint: rgba(235, 154, 85, 0.08); }
+
+      .logo-frame { border-color: rgba(236, 233, 224, 0.28); background: rgba(236, 233, 224, 0.03); }
+      .logo-frame.active { border-color: #EC7C7C; background: rgba(236, 124, 124, 0.12); }
+      .frame-num { color: rgba(236, 233, 224, 0.42); }
+      .logo-frame.active .frame-num { color: #EC7C7C; }
+      .sprocket { background: rgba(236, 233, 224, 0.2); }
+      .logo-ph [fill="#5C6880"] { fill: #8F9CB8; }
+      .ph-bar { fill: #8F9CB8; }
+      .tpm-t1 { fill: #CFCABD; }
+      .tpm-t4, .tpm-hb { fill: #A8A293; }
+      .tpm-t6 { fill: #5F5B50; }
+      .tpm-t3, .tpm-t7, .tpm-hs { fill: #45423A; }
+      .tpm-t5 { stroke: #45423A; }
+      .row-tpm:hover .tpm-t1, .row-tpm:focus-visible .tpm-t1, .row-tpm.live .tpm-t1 { fill: #2F4F80; }
+
+      .ph-live { border-top-color: #9AACE0; }
+      .ph-live-meta a:hover { color: #9AACE0; }
+      .usmap .tile rect, .tpmmap .tile.on .base { stroke: var(--ink); }
+
+      .tpm-live { --tpm-accent: #55B6C4; }
+      .tpm-opt .tr i { background: #4E8BD7; }
+      .tpmmap .base { stroke: rgba(236, 233, 224, 0.28); }
+      .tpm-live .map-legend .scale, .tpm-head .sw { box-shadow: inset 0 0 0 1px rgba(236, 233, 224, 0.28); }
+      .tpm-play { background: rgba(236, 233, 224, 0.05); }
+      .tpm-foot .ds { border-color: var(--ink); }
+
+      .gb-live {
+        --gb-r: #BA4A41;
+        --gb-d: #3D6DB6;
+        --gb-accent: #BE92D4;
+        --gb-hatch: rgba(236, 233, 224, 0.45);
+      }
+      .gb-track { background: rgba(236, 233, 224, 0.07); }
+      .gb-grid { background: rgba(236, 233, 224, 0.09); }
+      .gb-bar.n { color: #171613; }
+      .gb-note .r { color: var(--rep); }
+      .gb-note .d { color: var(--dem); }
+      .gb-gap, .gb-legend .sw-v { background-color: #26241F; }
+
+      .movi-live { border-top-color: #EC7C7C; }
+      .movi-app:hover span, .movi-app:focus-visible span, .movi-group-label svg { color: #EC7C7C; }
+      .movi-poster { background: #26241F; }
+
+      .teams-live { border-top-color: #EB9A55; }
+      .team-logo { background: #ECE9E0; border-color: #ECE9E0; }
+      .team-cups svg[fill], .team-cups svg [fill="#B45309"] { fill: #EB9A55; }
+      .team-cups svg[stroke], .team-cups svg [stroke="#B45309"] { stroke: #EB9A55; }
+
+      .brief:hover, .brief:focus-visible { background: rgba(77, 176, 131, 0.08); }
     }
 
     @media (prefers-reduced-motion: reduce) {
