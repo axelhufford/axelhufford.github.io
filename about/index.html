@@ -339,12 +339,47 @@
     .tl-minor .tl-org { font-size: 1.5rem; line-height: 1.15; margin-top: 3px; }
     .tl-minor .tl-role { font-size: 1.1875rem; color: var(--muted); margin-top: 2px; }
 
+    /* A dot with an entry folded inside it. */
+    .tl-tucked > details > summary {
+      position: absolute;
+      top: -12px;
+      left: calc(-1 * var(--indent) - var(--hit) / 2);
+      width: var(--hit);
+      height: 40px;
+      list-style: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tl-tucked { --hit: 40px; min-height: 16px; }
+    .tl-tucked summary::-webkit-details-marker { display: none; }
+    .tl-tucked summary::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F58426;
+      box-shadow: 0 0 0 4px var(--paper);
+      transition: transform 320ms var(--ease), background-color 320ms var(--ease);
+    }
+    .tl-tucked details[open] > summary { top: calc(var(--plate-h) / 2 - 20px); }
+    .tl-tucked .tl-row::before { display: none; }
+    .tl-tucked .tl-row::after { background: #F58426 !important; }
+    .tl-tucked canvas { position: absolute; left: 0; top: -110px; width: 100%; height: 260px; pointer-events: none; }
+    .tl-live .tl-tucked:not(.on) details:not([open]) summary::before { background: var(--faint); }
+    .tl-live .tl-tucked .tl-plate img { filter: none !important; opacity: 1 !important; }
+    .tl-tucked .tl-plate { background: #fff !important; }
+    .tl-tucked summary:focus-visible { outline: 2px solid var(--green); outline-offset: -6px; border-radius: 8px; }
+
     /* What happened during a longer stop: positions, and branches for the writing and projects. */
     .tl-inside { margin-top: 44px; }
     .tl-inside > .tl-stop + .tl-stop { margin-top: 40px; }
     /* Positions held during that stop step in from the line, joined to it by a short rule. */
     .tl-inside > .tl-minor { --step: 32px; padding-left: var(--step); }
-    .tl-inside > .tl-minor > .tl-row::after {
+    .tl-inside > .tl-minor > .tl-row::after,
+    .tl-tucked .tl-row::after {
       content: "";
       position: absolute;
       top: calc(var(--plate-h) / 2 - 1px);
@@ -399,6 +434,7 @@
     @media (hover: hover) {
       .tl-piece:hover .tl-piece-title { color: var(--green); }
       .tl-link:hover { color: var(--green); }
+      .tl-tucked summary:hover::before { transform: scale(1.5); }
       .tl-link:hover .arrow,
       .tl-piece:hover .arrow { transform: translateX(4px); }
       .tl-more summary:hover { color: var(--green); }
@@ -658,6 +694,18 @@
 </div>
 </div>
 <ol class="tl-inside">
+<li class="tl-stop tl-minor tl-tucked" data-year="2026" data-nosnippet>
+<details><summary aria-label="Jun 13, 2026"></summary>
+<div class="tl-row">
+<span class="tl-plate"><img src="/logos/knicks.png" alt="New York Knicks" style="width: 56px" loading="lazy" decoding="async" /></span>
+<div class="tl-text">
+<p class="tl-dates">Jun 13, 2026</p>
+<h4 class="tl-org">Knicks win the championship</h4>
+<p class="tl-role">I had no role in this.</p>
+</div>
+</div>
+</details>
+</li>
 <li class="tl-stop tl-branch" data-year="2026">
 <h4 class="tl-branch-name">Projects</h4>
 <ul class="tl-pieces">
@@ -742,6 +790,55 @@
       addEventListener('resize', queue);
       addEventListener('load', queue);
       tl.addEventListener('toggle', queue, true);
+    })();
+  </script>
+  <script>
+    /* June 13, 2026. One small burst, the first time the dot is opened. */
+    (function () {
+      var li = document.querySelector('.tl-tucked');
+      if (!li || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var box = li.querySelector('details'), fired = false;
+      box.addEventListener('toggle', function () {
+        if (!box.open || fired) return;
+        fired = true;
+        var c = document.createElement('canvas'), g = c.getContext('2d');
+        c.setAttribute('aria-hidden', 'true');
+        li.appendChild(c);
+        var w = c.clientWidth, h = c.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+        c.width = w * dpr; c.height = h * dpr; g.scale(dpr, dpr);
+        g.lineWidth = 1.5; g.lineCap = 'round';
+        var plate = li.querySelector('.tl-plate').offsetWidth;
+        /* x, y, reach, start (ms), color: the Knicks' orange and blue */
+        var bursts = [
+          [32 + plate * 0.75, 80, 40, 0, '#F58426'],
+          [Math.min(w - 40, 32 + plate * 2.5), 58, 36, 220, '#006BB6'],
+          [32 + plate * 0.2, 84, 22, 420, '#006BB6'],
+          [Math.min(w - 95, 32 + plate * 1.85), 84, 22, 600, '#F58426']
+        ];
+        var LIFE = 1000, t0;
+        function frame(t) {
+          t0 = t0 || t;
+          g.clearRect(0, 0, w, h);
+          var alive = false;
+          bursts.forEach(function (b, n) {
+            var p = (t - t0 - b[3]) / LIFE;
+            if (p < 1) alive = true;
+            if (p <= 0 || p >= 1) return;
+            var head = 1 - Math.pow(1 - p, 3), tail = Math.max(0, 1 - Math.pow(1 - Math.max(0, p - 0.16), 3));
+            g.strokeStyle = b[4];
+            g.globalAlpha = p < 0.5 ? 1 : 2 * (1 - p);
+            g.beginPath();
+            for (var i = 0; i < 12; i++) {
+              var a = (i + n * 0.5) * Math.PI / 6, r = b[2] * (i % 2 ? 0.72 : 1), drop = 12 * p * p;
+              g.moveTo(b[0] + Math.cos(a) * r * tail, b[1] + Math.sin(a) * r * tail + drop);
+              g.lineTo(b[0] + Math.cos(a) * r * head, b[1] + Math.sin(a) * r * head + drop);
+            }
+            g.stroke();
+          });
+          if (alive) requestAnimationFrame(frame); else c.remove();
+        }
+        requestAnimationFrame(frame);
+      });
     })();
   </script>
 </body>
