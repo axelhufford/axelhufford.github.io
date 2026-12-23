@@ -16,6 +16,50 @@
     a { color: inherit; }
     @media (prefers-color-scheme: dark) { html { color-scheme: dark; } body { background: #171613; color: #ECE9E0; } }
   </style>
+  <script>
+    /* Light or dark: the device's setting, unless the visitor picked the other one with the
+       button. Runs before the page draws, so there is no flash of the wrong mode. */
+    (function () {
+      var KEY = 'theme', mq = window.matchMedia('(prefers-color-scheme: dark)'), found = [], memo = null;
+      Array.prototype.forEach.call(document.styleSheets, function (sheet) {
+        try {
+          Array.prototype.forEach.call(sheet.cssRules, function (r) {
+            if (r.media && /prefers-color-scheme/.test(r.media.mediaText)) found.push({ media: r.media, dark: !/not/.test(r.media.mediaText) });
+          });
+        } catch (e) {}
+      });
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      function pick() { try { return localStorage.getItem(KEY); } catch (e) { return memo; } }
+      function isDark() { var p = pick(); return p ? p === 'dark' : mq.matches; }
+      function apply() {
+        var dark = isDark();
+        found.forEach(function (f) { f.media.mediaText = f.dark === dark ? 'all' : 'not all'; });
+        metas[0].media = dark ? 'not all' : 'all';
+        metas[1].media = dark ? 'all' : 'not all';
+        var b = document.getElementById('theme');
+        if (!b) return;
+        b.hidden = false;
+        b.className = 'theme' + (dark ? ' is-dark' : '');
+        b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        b.title = dark ? 'Light mode' : 'Dark mode';
+      }
+      apply();
+      document.addEventListener('DOMContentLoaded', function () {
+        var b = document.getElementById('theme');
+        if (b) b.addEventListener('click', function () {
+          var dark = !isDark();
+          memo = dark ? 'dark' : 'light';
+          /* Picking what the device already uses goes back to following it. */
+          try { if (dark === mq.matches) localStorage.removeItem(KEY); else localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+          apply();
+        });
+        apply();
+      });
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      window.addEventListener('storage', apply);
+      window.addEventListener('pageshow', apply);
+    })();
+  </script>
 </head>
 <body>
   <h1>Page not found</h1>
