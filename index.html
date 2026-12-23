@@ -1466,6 +1466,17 @@
       .team-title-name { font-size: 0.75rem; }
     }
 
+    /* Phones: the four profile links share one row. */
+    @media (max-width: 480px) {
+      .masthead-links { flex-wrap: nowrap; gap: 6px; }
+      .masthead-links a { flex: 1 1 auto; padding: 9px 3px; text-align: center; white-space: nowrap; }
+    }
+    @media (max-width: 359px) {
+      .masthead-links { gap: 4px; }
+      .masthead-links a, .masthead-jump { letter-spacing: 0; }
+      .masthead-jump { column-gap: 12px; }
+    }
+
     @media (min-width: 721px) {
       .row {
         grid-template-columns: 104px auto minmax(0, 1fr) auto;
