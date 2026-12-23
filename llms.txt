@@ -2,7 +2,7 @@
 
 > Axel Hufford is an appellate lawyer at Jenner & Block in Washington, D.C. He also builds small websites about courts, elections, movies, and basketball.
 
-This is a plain-text summary of https://axelhufford.com, his personal site, for language models and other automated readers. The site is a single page listing his projects and selected legal writing.
+This is a plain-text summary of https://axelhufford.com, his personal site, for language models and other automated readers. The homepage lists his projects and selected legal writing; https://axelhufford.com/about/ is a timeline of his education, work, writing, and projects.
 
 ## About
 
@@ -35,4 +35,5 @@ This is a plain-text summary of https://axelhufford.com, his personal site, for 
 ## Optional
 
 - [Homepage](https://axelhufford.com/): The full page, which also has live modules: a map of the voting options each state offered since 2016, the Supreme Court seat timeline, the proportional House projection, his top-five films and shows on Movi, and his New York sports teams.
+- [About](https://axelhufford.com/about/): A timeline since 2015: education, positions, clerkships, writing on voting in the 2020 election, projects, and briefs.
 - [Sitemap](https://axelhufford.com/sitemap.xml)
