@@ -7,7 +7,8 @@
   <meta name="description" content="Axel Hufford is an appellate lawyer who also builds websites about voting rules, the federal courts, and the U.S. House. A timeline of the work so far." />
   <meta name="author" content="Axel Hufford" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#F5F4EF" />
+  <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Axel Hufford" />
   <meta property="og:title" content="About Axel Hufford" />
@@ -463,7 +464,9 @@
     .tl-live .tl-stop:not(.on) > .tl-row .tl-plate { border-color: var(--rule); background: none; }
     .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-solid { border-color: #B9B4A6; background: #B9B4A6; }
     .tl-live .tl-stop:not(.on) > .tl-row .tl-plate img { filter: grayscale(1); }
-    .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-solid img { filter: grayscale(1) brightness(3); }
+    @media not (prefers-color-scheme: dark) {
+      .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-solid img { filter: grayscale(1) brightness(3); }
+    }
     .tl-live .tl-inside > .tl-minor:not(.on) > .tl-row::after { background: var(--rule); }
     .tl-live .tl-stop:not(.on) > .tl-row .tl-plate:not(.tl-plate-solid) img { opacity: 0.45; }
     .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-text { color: var(--faint); }
@@ -523,6 +526,32 @@
 
     @media (min-width: 721px) {
       .footer { font-size: 0.8125rem; }
+    }
+
+    /* Dark mode: follows the device's setting. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171613;
+        --ink: #ECE9E0;
+        --rule: #35322B;
+        --muted: #A8A394;
+        --faint: #6E6A5E;
+        --green: #4DB083;
+        --dem: #6E9FEC;
+        --rep: #E57373;
+      }
+      html { color-scheme: dark; }
+      body { border-top-color: #00693E; }
+      ::selection { background: #00693E; color: #ECE9E0; }
+
+      /* Logos drawn in dark ink keep a light plate. */
+      .tl-plate, .tl-tucked .tl-plate { background: #ECE9E0 !important; border-color: #ECE9E0; }
+      .tl-plate-solid { background: var(--plate) !important; border-color: rgba(236, 233, 224, 0.16); }
+      .tl-plate-text { background: none !important; border-color: var(--muted); }
+      .tl-live .tl-stop:not(.on) > .tl-row .tl-plate:not(.tl-plate-text) { background: #7A7567 !important; border-color: #7A7567; }
+      .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-solid.tl-plate { background: #48453C !important; border-color: #48453C; }
+      .tl-live .tl-stop:not(.on) > .tl-row .tl-plate:not(.tl-plate-solid) img { opacity: 0.7; }
+      .tl-live .tl-stop:not(.on) > .tl-row .tl-plate-solid img { opacity: 0.75; }
     }
 
     @media (prefers-reduced-motion: reduce) {
