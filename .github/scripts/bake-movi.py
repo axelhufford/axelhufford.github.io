@@ -59,7 +59,7 @@ for item in films + shows:
         (DIR / name).write_bytes(data)
     item["poster"] = "/posters/" + name
 page = pathlib.Path("index.html")
-t = page.read_text()
+t = page.read_text(encoding="utf-8")
 
 # Wikipedia links, worked out as the module's own wikiUrl() does.
 wiki = dict(re.findall(r"^\s*'([^']+)': '(https://en\.wikipedia\.org/wiki/[^']+)',?$", t, re.M))
@@ -106,7 +106,7 @@ for pat, rep in subs:
     t, n = re.subn(pat, rep, t, count=1, flags=re.S)
     if n != 1:
         sys.exit(f"Couldn't find {pat[:40]!r} in index.html; nothing changed.")
-page.write_text(t)
+page.write_text(t, encoding="utf-8", newline="\n")
 for f in DIR.iterdir():  # posters no longer in the top 5
     if f.name not in keep:
         f.unlink()

@@ -112,5 +112,5 @@ for name, text in parts.items():
                       lambda m: f"{m[1]}\n{text}\n{m[2]}", page, flags=re.S)
     if n != 1:
         sys.exit(f"Couldn't find the {name} markers in {PAGE}; nothing changed.")
-PAGE.write_text(page, encoding="utf-8")
+PAGE.write_text(page, encoding="utf-8", newline="\n")
 print(f"Wrote {PAGE}")

@@ -16,7 +16,7 @@ if SRC.startswith("http"):
     req = urllib.request.Request(SRC, headers={"User-Agent": "bake-tpm"})
     d = json.load(urllib.request.urlopen(req, timeout=30))
 else:
-    d = json.load(open(SRC))
+    d = json.load(open(SRC, encoding="utf-8"))
 if d.get("version") != 1 or len(d["states"]) != 51 or not all(k in d for k in ("options", "groups", "tiles", "scale", "court", "elections", "names")):
     sys.exit("The feed isn't in the expected shape; nothing changed.")
 
@@ -102,5 +102,5 @@ if old_on:
     if tpm(page).replace(on, o).replace(date, old_date) == tpm(before):
         print(f"No change since {o}.")
         sys.exit()
-open("index.html", "w", encoding="utf-8").write(page)
+open("index.html", "w", encoding="utf-8", newline="\n").write(page)
 print(f"Baked as of {on}: {html.unescape(line)}; {hatched} hatched, {court} dashed.")
