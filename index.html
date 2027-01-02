@@ -188,7 +188,7 @@
       --muted: #6F6A5C;
       --faint: #A6A192;
       --green: #00693E;
-      --dem: #2f6fd0;
+      --dem: #2b69c8;
       --rep: #C73B3B;
       --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
       --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
@@ -996,6 +996,9 @@
     /* One grid for every seat, so all tracks share a time axis. Today's
        justice is named on the right, at the "today" end of their bar; the
        name column is as wide as the longest name. */
+    /* Shown in place of a chart when JavaScript is off. */
+    .nojs { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+    .nojs a { color: inherit; }
     .gb-chart {
       display: grid;
       grid-template-columns: minmax(0, 1fr) max-content;
@@ -1665,6 +1668,7 @@
       window.addEventListener('pageshow', apply);
     })();
   </script>
+  <noscript><style>.tpmmap, .usmap, .tpm-scrub, .map-legend, .gb-legend { display: none; }</style></noscript>
 </head>
 <body>
   <main class="page">
@@ -1726,6 +1730,7 @@
         </div>
         <div class="tpm-body mod-body" id="tpm-body">
           <div class="tpm-map-wrap">
+            <noscript><p class="nojs">This map needs JavaScript. See it at <a href="https://timesplacesandmanner.org">timesplacesandmanner.org</a>.</p></noscript>
             <svg class="tpmmap" viewBox="0 0 275 200" role="img" aria-label="Map of the 50 states and D.C., each shaded by how many of 16 voting options it offered on Jan 1, 2027, lighter for more."></svg>
             <div class="map-legend" aria-hidden="true"><span>Fewer options</span><span class="scale"></span><span>More</span></div>
             <div class="tpm-scrub">
@@ -1775,6 +1780,7 @@
           <button class="mod-toggle" type="button" data-mod-toggle="gb" aria-expanded="true" aria-controls="gb-body" aria-labelledby="gb-live-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
         <div class="mod-body" id="gb-body">
+        <noscript><p class="nojs">This timeline needs JavaScript. See it at <a href="https://goodbehaviour.org">goodbehaviour.org</a>.</p></noscript>
         <div class="gb-chart" data-gb-chart></div>
         <div class="gb-foot">
           <div class="gb-note" data-gb-note>9 of 9 seats filled &middot; <span class="r">6</span> appointed by Republican presidents, <span class="d">3</span> by Democratic &middot; median service 16.4 years</div>
@@ -1824,6 +1830,7 @@
         </div>
         <div class="ph-live-body mod-body" id="ph-body">
           <div class="ph-map-wrap">
+            <noscript><p class="nojs">This map needs JavaScript. See it at <a href="https://proportionalhouse.org">proportionalhouse.org</a>.</p></noscript>
             <svg class="usmap" viewBox="0 0 275 200" role="img" aria-label="Map of U.S. states shaded by their House delegation under proportional representation of the 2026 votes counted so far, from red (more Republican) to blue (more Democratic). Gray states have no votes counted yet."></svg>
             <div class="map-legend" aria-hidden="true"><span>More R</span><span class="scale"></span><span>More D</span></div>
           </div>
@@ -2852,7 +2859,7 @@
 
       // Diverging red -> warm neutral -> blue on the D share of a state's seats.
       function colorArr(t){
-        var rep = [199,59,59], mid = [226,224,215], dem = [47,111,208], u;
+        var rep = [199,59,59], mid = [226,224,215], dem = [43,105,200], u;
         if (t < 0.5) { u = t / 0.5; return [lerp(rep[0],mid[0],u), lerp(rep[1],mid[1],u), lerp(rep[2],mid[2],u)]; }
         u = (t - 0.5) / 0.5; return [lerp(mid[0],dem[0],u), lerp(mid[1],dem[1],u), lerp(mid[2],dem[2],u)];
       }
