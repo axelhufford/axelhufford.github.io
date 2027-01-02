@@ -531,6 +531,9 @@
       .masthead-links a { padding: 9px 13px; }
       .masthead-jump { margin-top: 16px; }
       .footer a { display: inline-block; padding: 10px 3px; margin: -10px -3px; }
+      /* Tighter than on desktop, so the four links fit on one line. */
+      .footer { letter-spacing: 0.04em; }
+      .footer-links { column-gap: 6px; }
       /* One column, with the line down the left edge. */
       .tl { --gutter: 6px; --indent: 26px; --plate-w: 116px; --plate-h: 53px; margin-top: 26px; }
       .tl-live .tl-marker { display: none; }
@@ -547,6 +550,12 @@
       .end { --center: 58px; padding-bottom: 30px; padding-left: 32px; }
       .end::before { left: 5px; }
       .end::after { left: 0; }
+    }
+
+    /* The narrowest phones need smaller footer text for the same reason. */
+    @media (max-width: 359px) {
+      .footer { font-size: 0.75rem; letter-spacing: 0; }
+      .footer-links { column-gap: 4px; }
     }
 
     @media (min-width: 721px) {

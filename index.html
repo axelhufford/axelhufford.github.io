@@ -1411,6 +1411,9 @@
       .masthead-links a { padding: 9px 13px; }
       .masthead-jump { margin-top: 16px; }
       .footer a { display: inline-block; padding: 10px 3px; margin: -10px -3px; }
+      /* Tighter than on desktop, so the four links fit on one line. */
+      .footer { letter-spacing: 0.04em; }
+      .footer-links { column-gap: 6px; }
       .movi-live-meta a, .ph-live-meta a { display: inline-block; padding: 8px 0; margin: -8px 0; }
       .map-legend, .gb-legend, .gb-axis { font-size: 0.75rem; }
       .gb-axis { height: 16px; }
@@ -1493,6 +1496,12 @@
       .team-cups { font-size: 0.85rem; margin-top: 7px; gap: 4px; }
       .team-cups svg { width: 21px; height: 21px; }
       .team-title-name { font-size: 0.75rem; }
+    }
+
+    /* The narrowest phones need smaller footer text for the same reason. */
+    @media (max-width: 359px) {
+      .footer { font-size: 0.75rem; letter-spacing: 0; }
+      .footer-links { column-gap: 4px; }
     }
 
     /* Phones: the four profile links share one row. */
