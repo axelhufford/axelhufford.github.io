@@ -1,7 +1,8 @@
-# Once a week, refreshes the Times, Places and Manner module's built-in copy (see
-# .github/scripts/bake-tpm.py). Commits to main, which deploys the site, only when the copy
-# has changed by more than its date.
-name: Refresh the voting-rules copy
+# Once a week, refreshes the built-in copies of three modules: Times, Places and Manner,
+# Good Behaviour, and The Proportional House (see .github/scripts/bake-tpm.py, bake-gb.py
+# and bake-ph.py). Commits to main, which deploys the site, only when index.html changed.
+# Each script writes nothing if its feed is missing or looks wrong; the others still run.
+name: Refresh the modules' built-in copies
 
 on:
   schedule:
@@ -20,15 +21,21 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        id: checkout
         with:
           ref: main
       - run: python3 .github/scripts/bake-tpm.py
+      - if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: python3 .github/scripts/bake-gb.py
+      - if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        run: python3 .github/scripts/bake-ph.py
       - name: Commit if it changed
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: |
           if git diff --quiet; then echo "Nothing to commit."; exit 0; fi
-          # The script may touch only this one file.
+          # The scripts may touch only this one file.
           test "$(git diff --name-only)" = "index.html"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "TPM module: refresh the built-in copy"
+          git commit -am "Modules: refresh the built-in copies"
           git push

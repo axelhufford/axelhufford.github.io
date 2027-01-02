@@ -841,7 +841,7 @@
     </section>
 
     <footer class="footer">
-      <span>&copy; 2026 Axel Hufford</span>
+      <span>&copy; <span data-year>2027</span> Axel Hufford</span>
       <span class="footer-links">
         <a href="https://www.instagram.com/axel.hufford" target="_blank" rel="noopener noreferrer">Instagram</a>
         <span aria-hidden="true">&middot;</span>
@@ -854,6 +854,9 @@
     </footer>
   </main>
 
+  <script>
+    document.querySelector('.footer [data-year]').textContent = new Date().getFullYear();
+  </script>
   <script>
     /* Fills the line as the page scrolls and brings each logo into color as the line
        reaches it. Without this script, or with reduced motion on, it's all in color. */
